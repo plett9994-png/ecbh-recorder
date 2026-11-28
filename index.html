@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ECBH Audio-Recorder für Windows – Download</title>
+  <title>ECBH Audio-Recorder für Windows</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -18,69 +18,59 @@
     }
     .card {
       width: 100%;
-      max-width: 440px;
+      max-width: 450px;
       background: #ffffff;
       border-radius: 18px;
-      padding: 32px 26px 28px;
+      padding: 28px 26px 26px;
       box-shadow: 0 12px 34px rgba(15, 23, 42, 0.09);
       text-align: center;
+      position: relative;
     }
-    h1 {
-      font-size: 26px;
-      font-weight: 800;
-      color: #1d4e78;
-      line-height: 1.2;
-      margin-bottom: 6px;
-    }
-    .subtitle {
-      font-size: 16px;
-      font-weight: 600;
-      color: #475569;
-      margin-bottom: 24px;
-    }
-    .meta {
-      text-align: left;
-      font-size: 15.5px;
-      line-height: 1.65;
-      margin-bottom: 18px;
-      padding: 0 4px;
-    }
-    .meta div {
-      margin-bottom: 6px;
-    }
-    .meta strong {
-      color: #1d4e78;
-    }
-    .desc {
-      font-size: 15px;
-      line-height: 1.55;
+    .lang-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
       color: #334155;
-      margin-bottom: 18px;
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
     }
+    .lang-btn:hover { background: #e2e8f0; }
+    h1 { font-size: 25px; font-weight: 800; color: #1d4e78; margin-bottom: 4px; }
+    .subtitle { font-size: 15px; font-weight: 600; color: #475569; margin-bottom: 20px; }
+    .meta { text-align: left; font-size: 15px; line-height: 1.65; margin-bottom: 16px; padding: 0 4px; }
+    .meta strong { color: #1d4e78; }
+    .desc { font-size: 14.5px; line-height: 1.55; color: #334155; margin-bottom: 16px; }
+    .notes-box {
+      text-align: left;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      line-height: 1.48;
+      color: #334155;
+    }
+    .notes-title { font-weight: 700; color: #1d4e78; margin-bottom: 4px; }
     .notice {
       text-align: left;
       background: #fef9e7;
       border: 1px solid #f2d06b;
       border-left: 4px solid #d97706;
       border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 22px;
-      font-size: 13.5px;
-      line-height: 1.5;
+      padding: 11px 13px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      line-height: 1.48;
       color: #451a03;
     }
-    .notice-title {
-      font-weight: 700;
-      margin-bottom: 4px;
-      color: #92400e;
-    }
-    .notice ol {
-      margin-left: 18px;
-      margin-top: 4px;
-    }
-    .notice li {
-      margin-bottom: 2px;
-    }
+    .notice-title { font-weight: 700; margin-bottom: 4px; color: #92400e; }
+    .notice ol { margin-left: 18px; margin-top: 4px; }
     .btn-download {
       display: block;
       width: 100%;
@@ -92,58 +82,85 @@
       font-weight: 700;
       border-radius: 999px;
       box-shadow: 0 6px 16px rgba(29, 78, 120, 0.25);
-      transition: background 0.15s ease, transform 0.08s ease;
+      transition: background 0.15s ease;
     }
-    .btn-download:hover {
-      background: #163d5e;
-    }
-    .btn-download:active {
-      transform: translateY(1px);
-    }
-    .file-info {
-      margin-top: 12px;
-      font-size: 12.5px;
-      color: #64748b;
-    }
+    .btn-download:hover { background: #163d5e; }
+    .file-info { margin-top: 11px; font-size: 12.5px; color: #64748b; }
   </style>
 </head>
 <body>
   <main class="card">
-    <h1>ECBH Recorder für Windows</h1>
-    <div class="subtitle">Aufnahme &amp; Gottesdienst-Dienst</div>
+    <button id="btnLang" class="lang-btn" type="button">RU</button>
+    <h1 id="tTitle">ECBH Audio-Recorder</h1>
+    <div id="tSub" class="subtitle">Aufnahme &amp; Gottesdienst-Dienst (Windows)</div>
 
     <div class="meta">
-      <div><strong>Name:</strong> ECBH Audio-Recorder</div>
-      <div><strong>Version:</strong> <span id="appVersion">2.5.16</span></div>
-      <div><strong>Herausgeber:</strong> ECBH · David Plett</div>
+      <div><strong id="tLblVer">Version:</strong> <span id="appVersion">2.5.18</span></div>
+      <div><strong id="tLblPub">Herausgeber:</strong> ECBH · Tontechnik</div>
     </div>
 
-    <p class="desc">
-      Komplett offline lauffähige Windows-Software für die Live-Aufnahme, Nachbearbeitung und den automatischen MP3-Export.
-      Nach der Installation prüft das Programm auf Wunsch automatisch auf neue Updates.
-      Bestehende Einstellungen, MIDI-Tasten und Aufnahmen bleiben bei jedem Update erhalten.
+    <p id="tDesc" class="desc">
+      Offline-Software für Live-Aufnahme (16/24 Bit &amp; 32-Bit-Float), Nachbearbeitung und automatischen MP3-Export.
+      Updates werden beim Start automatisch angeboten; Einstellungen und Aufnahmen bleiben immer erhalten.
     </p>
 
+    <div id="notesBox" class="notes-box">
+      <div id="tNotesTitle" class="notes-title">Neu in dieser Version:</div>
+      <div id="releaseNotes">Stille-Rand (Anfang/Ende), 32-Bit-Float, Dante-Kanalwahl, Auto-Reconnect, lokale Editor-KI, System-Check &amp; Gemeinde-Profil.</div>
+    </div>
+
     <div class="notice">
-      <div class="notice-title">Hinweis beim Herunterladen &amp; ersten Start:</div>
-      Da die Software direkt für die Gemeinde erstellt wurde, zeigt Windows beim ersten Ausführen ggf. eine Sicherheitsmeldung an:
-      <ol>
+      <div id="tWarnTitle" class="notice-title">Hinweis beim ersten Start:</div>
+      <ol id="tWarnList">
         <li>Im Browser bei Bedarf auf <strong>„Behalten“</strong> klicken.</li>
-        <li>Im blauen Windows-Fenster auf <strong>„Weitere Informationen“</strong> klicken.</li>
-        <li>Danach auf <strong>„Trotzdem ausführen“</strong> klicken – die Installation startet sofort.</li>
+        <li>Im Windows-Hinweis auf <strong>„Weitere Informationen“</strong> klicken.</li>
+        <li>Auf <strong>„Trotzdem ausführen“</strong> klicken – Installation startet.</li>
       </ol>
     </div>
 
-    <a id="downloadBtn" class="btn-download" href="ECBH_Recorder_V2.5_Setup.exe">
-      Jetzt herunterladen
-    </a>
+    <a id="downloadBtn" class="btn-download" href="ECBH_Recorder_V2.5_Setup.exe">Jetzt herunterladen</a>
     <div id="fileInfo" class="file-info">Windows 10 / 11 (64-Bit) · ECBH_Recorder_V2.5_Setup.exe</div>
   </main>
 
   <script>
-    // Optional: Wenn die Seite über GitHub Pages läuft, liest sie automatisch die aktuellste Version & EXE-URL aus GitHub Releases.
-    // Bei eigenem Webspace/Cloud einfach die Setup-EXE in denselben Ordner neben diese index.html legen!
     (function () {
+      var lang = "de";
+      var T = {
+        de: {
+          btn: "RU", title: "ECBH Audio-Recorder", sub: "Aufnahme & Gottesdienst-Dienst (Windows)",
+          ver: "Version:", pub: "Herausgeber:",
+          desc: "Offline-Software für Live-Aufnahme (16/24 Bit & 32-Bit-Float), Nachbearbeitung und automatischen MP3-Export. Updates werden beim Start automatisch angeboten; Einstellungen und Aufnahmen bleiben immer erhalten.",
+          notesTitle: "Neu in dieser Version:", warnTitle: "Hinweis beim ersten Start:",
+          warnHtml: '<li>Im Browser bei Bedarf auf <strong>„Behalten“</strong> klicken.</li><li>Im Windows-Hinweis auf <strong>„Weitere Informationen“</strong> klicken.</li><li>Auf <strong>„Trotzdem ausführen“</strong> klicken – Installation startet.</li>',
+          dl: "Jetzt herunterladen"
+        },
+        ru: {
+          btn: "DE", title: "ECBH Аудио-Рекордер", sub: "Запись богослужений для Windows",
+          ver: "Версия:", pub: "Издатель:",
+          desc: "Офлайн-программа для записи (16/24 бит и 32-бит Float), редактирования и автоматического экспорта в MP3. Обновления предлагаются при запуске; настройки и записи сохраняются.",
+          notesTitle: "Новое в этой версии:", warnTitle: "Подсказка при первом запуске:",
+          warnHtml: '<li>В браузере при необходимости нажмите <strong>«Сохранить»</strong>.</li><li>В окне Windows нажмите <strong>«Подробнее»</strong>.</li><li>Нажмите <strong>«Выполнить в любом случае»</strong> — начнётся установка.</li>',
+          dl: "Скачать сейчас"
+        }
+      };
+      function applyLang() {
+        var d = T[lang];
+        document.getElementById("btnLang").textContent = d.btn;
+        document.getElementById("tTitle").textContent = d.title;
+        document.getElementById("tSub").textContent = d.sub;
+        document.getElementById("tLblVer").textContent = d.ver;
+        document.getElementById("tLblPub").textContent = d.pub;
+        document.getElementById("tDesc").textContent = d.desc;
+        document.getElementById("tNotesTitle").textContent = d.notesTitle;
+        document.getElementById("tWarnTitle").textContent = d.warnTitle;
+        document.getElementById("tWarnList").innerHTML = d.warnHtml;
+        document.getElementById("downloadBtn").textContent = d.dl;
+      }
+      document.getElementById("btnLang").addEventListener("click", function () {
+        lang = lang === "de" ? "ru" : "de";
+        applyLang();
+      });
+
       var GITHUB_REPO = "plett9994-png/ecbh-recorder";
       if (!location.hostname.endsWith("github.io")) return;
       fetch("https://api.github.com/repos/" + GITHUB_REPO + "/releases/latest")
@@ -151,18 +168,16 @@
         .then(function (data) {
           if (!data || !data.tag_name) return;
           var ver = String(data.tag_name).replace(/^v/i, "");
-          var vEl = document.getElementById("appVersion");
-          if (vEl) vEl.textContent = ver;
+          document.getElementById("appVersion").textContent = ver;
+          if (data.body && data.body.trim()) {
+            document.getElementById("releaseNotes").textContent = data.body.trim().slice(0, 280);
+          }
           var assets = Array.isArray(data.assets) ? data.assets : [];
           var exe = assets.find(function (a) { return a.name && a.name.toLowerCase().endsWith(".exe"); });
           if (exe && exe.browser_download_url) {
-            var btn = document.getElementById("downloadBtn");
-            var info = document.getElementById("fileInfo");
-            if (btn) btn.href = exe.browser_download_url;
-            if (info) {
-              var mb = exe.size ? " (" + Math.round(exe.size / (1024 * 1024)) + " MB)" : "";
-              info.textContent = "Windows 10 / 11 (64-Bit) · " + exe.name + mb;
-            }
+            document.getElementById("downloadBtn").href = exe.browser_download_url;
+            var mb = exe.size ? " (" + Math.round(exe.size / (1024 * 1024)) + " MB)" : "";
+            document.getElementById("fileInfo").textContent = "Windows 10 / 11 (64-Bit) · " + exe.name + mb;
           }
         })
         .catch(function () {});

@@ -18,7 +18,7 @@
     }
     .card {
       width: 100%;
-      max-width: 450px;
+      max-width: 480px;
       background: #ffffff;
       border-radius: 18px;
       padding: 28px 26px 26px;
@@ -64,85 +64,200 @@
       border-left: 4px solid #d97706;
       border-radius: 10px;
       padding: 11px 13px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       font-size: 13px;
       line-height: 1.48;
       color: #451a03;
     }
     .notice-title { font-weight: 700; margin-bottom: 4px; color: #92400e; }
     .notice ol { margin-left: 18px; margin-top: 4px; }
+    .dl-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .dl-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 13px 14px 12px;
+    }
+    .dl-item.recommended {
+      background: #f0f7ff;
+      border-color: #bfdbfe;
+    }
+    .dl-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      text-align: left;
+    }
+    .dl-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1e293b;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #1d4e78;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .badge.secondary {
+      background: #e2e8f0;
+      color: #475569;
+    }
+    .dl-sub {
+      text-align: left;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #475569;
+      margin-bottom: 10px;
+    }
     .btn-download {
       display: block;
       width: 100%;
-      padding: 14px 20px;
+      padding: 13px 18px;
       background: #1d4e78;
       color: #ffffff;
       text-decoration: none;
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 700;
       border-radius: 999px;
-      box-shadow: 0 6px 16px rgba(29, 78, 120, 0.25);
+      box-shadow: 0 6px 16px rgba(29, 78, 120, 0.22);
       transition: background 0.15s ease;
     }
     .btn-download:hover { background: #163d5e; }
-    .file-info { margin-top: 11px; font-size: 12.5px; color: #64748b; }
+    .btn-download.secondary {
+      background: #475569;
+      box-shadow: 0 4px 12px rgba(71, 85, 105, 0.18);
+    }
+    .btn-download.secondary:hover { background: #334155; }
+    .file-info { margin-top: 8px; font-size: 12px; color: #64748b; }
   </style>
 </head>
 <body>
   <main class="card">
     <button id="btnLang" class="lang-btn" type="button">RU</button>
     <h1 id="tTitle">ECBH Audio-Recorder</h1>
-    <div id="tSub" class="subtitle">Aufnahme & automatisches Schneiden/Beschriften von Gottesdiensten</div>
+    <div id="tSub" class="subtitle">Aufnahme &amp; automatisches Schneiden/Beschriften von Gottesdiensten</div>
 
     <div class="meta">
-      <div><strong id="tLblVer">Version:</strong> <span id="appVersion">2.5.18</span></div>
-      <div><strong id="tLblPub">Herausgeber:</strong> ECBH ·TT David Plett</div>
+      <div><strong id="tLblVer">Versionen:</strong> <span id="appVersion">C# v3.0.0 · Python v2.5.18</span></div>
+      <div><strong id="tLblPub">Herausgeber:</strong> ECBH · TT David Plett</div>
     </div>
 
     <p id="tDesc" class="desc">
       Offline-Software für Live-Aufnahme (16/24 Bit &amp; 32-Bit-Float), Nachbearbeitung und automatischen MP3-Export.
-      Updates werden beim Start automatisch angeboten; Einstellungen und Aufnahmen bleiben immer erhalten.
+      Einstellungen und Aufnahmen bleiben bei Updates immer erhalten.
     </p>
 
     <div id="notesBox" class="notes-box">
       <div id="tNotesTitle" class="notes-title">Neu in dieser Version:</div>
-      <div id="releaseNotes">Stille-Rand (Anfang/Ende), 32-Bit-Float, Dante-Kanalwahl, Auto-Reconnect, lokale Editor-KI, System-Check &amp; Gemeinde-Profil.</div>
+      <div id="releaseNotes">Neue eigenständige C#-Version (v3.0.0) ohne Zusatzinstallationen, 2-Pass-LUFS, Track-EQ, Auto-Hall, lokale Editor-KI (Silero VAD) &amp; System-Check.</div>
     </div>
 
     <div class="notice">
       <div id="tWarnTitle" class="notice-title">Hinweis beim ersten Start:</div>
       <ol id="tWarnList">
+        <li>Im Browser bei Bedarf auf <strong>„Behalten“</strong> klicken.</li>
         <li>Im Windows-Hinweis auf <strong>„Weitere Informationen“</strong> klicken.</li>
         <li>Auf <strong>„Trotzdem ausführen“</strong> klicken – Installation startet.</li>
       </ol>
     </div>
 
-    <a id="downloadBtn" class="btn-download" href="ECBH_Recorder_V2.5_Setup.exe">Jetzt herunterladen</a>
-    <div id="fileInfo" class="file-info">Windows 10 / 11 (64-Bit) · ECBH_Recorder_V2.5_Setup.exe</div>
+    <div class="dl-group">
+      <!-- C#-Version (neu / empfohlen) -->
+      <div class="dl-item recommended">
+        <div class="dl-head">
+          <span id="tCsLabel" class="dl-label">C#-Version (v3.0.0)</span>
+          <span id="tCsBadge" class="badge">NEU · Empfohlen</span>
+        </div>
+        <div id="tCsSub" class="dl-sub">
+          Eigenständiger Windows-Installer (inkl. .NET 8, FFmpeg &amp; KI). Keine Zusatzprogramme nötig, eigener Programmordner.
+        </div>
+        <a id="downloadBtnCs" class="btn-download" href="https://github.com/plett9994-png/ecbh-recorder/releases/latest/download/ECBHRecorder_CSharp_v3.0.0_Setup.exe">
+          C#-Version herunterladen
+        </a>
+        <div id="fileInfoCs" class="file-info">Windows 10 / 11 (64-Bit) · ECBHRecorder_CSharp_v3.0.0_Setup.exe</div>
+      </div>
+
+      <!-- Python-Version (bisherig) -->
+      <div class="dl-item">
+        <div class="dl-head">
+          <span id="tPyLabel" class="dl-label">Python-Version (v2.5.18)</span>
+          <span id="tPyBadge" class="badge secondary">Bisherige Version</span>
+        </div>
+        <div id="tPySub" class="dl-sub">
+          Bewährte bisherige Version für bestehende Installationen.
+        </div>
+        <a id="downloadBtnPy" class="btn-download secondary" href="https://github.com/plett9994-png/ecbh-recorder/releases/latest/download/ECBH_Recorder_V2.5_Setup.exe">
+          Python-Version herunterladen
+        </a>
+        <div id="fileInfoPy" class="file-info">Windows 10 / 11 (64-Bit) · ECBH_Recorder_V2.5_Setup.exe</div>
+      </div>
+    </div>
   </main>
 
   <script>
     (function () {
       var lang = "de";
+      var state = {
+        csVer: "3.0.0",
+        pyVer: "2.5.18",
+        csName: "ECBHRecorder_CSharp_v3.0.0_Setup.exe",
+        csMb: "",
+        pyName: "ECBH_Recorder_V2.5_Setup.exe",
+        pyMb: ""
+      };
+
       var T = {
         de: {
-          btn: "RU", title: "ECBH Audio-Recorder", sub: "Aufnahme & Gottesdienst-Dienst (Windows)",
-          ver: "Version:", pub: "Herausgeber:",
-          desc: "Offline-Software für Live-Aufnahme (16/24 Bit & 32-Bit-Float), Nachbearbeitung und automatischen MP3-Export. Updates werden beim Start automatisch angeboten; Einstellungen und Aufnahmen bleiben immer erhalten.",
-          notesTitle: "Neu in dieser Version:", warnTitle: "Hinweis beim ersten Start:",
+          btn: "RU",
+          title: "ECBH Audio-Recorder",
+          sub: "Aufnahme & automatisches Schneiden/Beschriften von Gottesdiensten",
+          ver: "Versionen:",
+          pub: "Herausgeber:",
+          desc: "Offline-Software für Live-Aufnahme (16/24 Bit & 32-Bit-Float), Nachbearbeitung und automatischen MP3-Export. Einstellungen und Aufnahmen bleiben bei Updates immer erhalten.",
+          notesTitle: "Neu in dieser Version:",
+          warnTitle: "Hinweis beim ersten Start:",
           warnHtml: '<li>Im Browser bei Bedarf auf <strong>„Behalten“</strong> klicken.</li><li>Im Windows-Hinweis auf <strong>„Weitere Informationen“</strong> klicken.</li><li>Auf <strong>„Trotzdem ausführen“</strong> klicken – Installation startet.</li>',
-          dl: "Jetzt herunterladen"
+          csLabel: "C#-Version",
+          csBadge: "NEU · Empfohlen",
+          csSub: "Eigenständiger Windows-Installer (inkl. .NET 8, FFmpeg & KI). Keine Zusatzprogramme nötig, eigener Programmordner.",
+          csBtn: "C#-Version herunterladen",
+          pyLabel: "Python-Version",
+          pyBadge: "Bisherige Version",
+          pySub: "Bewährte bisherige Version für bestehende Installationen.",
+          pyBtn: "Python-Version herunterladen"
         },
         ru: {
-          btn: "DE", title: "ECBH Аудио-Рекордер", sub: "Запись богослужений для Windows",
-          ver: "Версия:", pub: "Издатель:",
-          desc: "Офлайн-программа для записи (16/24 бит и 32-бит Float), редактирования и автоматического экспорта в MP3. Обновления предлагаются при запуске; настройки и записи сохраняются.",
-          notesTitle: "Новое в этой версии:", warnTitle: "Подсказка при первом запуске:",
+          btn: "DE",
+          title: "ECBH Аудио-Рекордер",
+          sub: "Запись, нарезка и подпись богослужений (Windows)",
+          ver: "Версии:",
+          pub: "Издатель:",
+          desc: "Офлайн-программа для записи (16/24 бит и 32-бит Float), редактирования и автоматического экспорта в MP3. Настройки и записи сохраняются при обновлении.",
+          notesTitle: "Новое в этой версии:",
+          warnTitle: "Подсказка при первом запуске:",
           warnHtml: '<li>В браузере при необходимости нажмите <strong>«Сохранить»</strong>.</li><li>В окне Windows нажмите <strong>«Подробнее»</strong>.</li><li>Нажмите <strong>«Выполнить в любом случае»</strong> — начнётся установка.</li>',
-          dl: "Скачать сейчас"
+          csLabel: "C#-версия",
+          csBadge: "НОВИНКА · Рекомендуется",
+          csSub: "Автономный установщик для Windows (включает .NET 8, FFmpeg и ИИ). Дополнительные программы не требуются.",
+          csBtn: "Скачать C#-версию",
+          pyLabel: "Python-версия",
+          pyBadge: "Прежняя версия",
+          pySub: "Проверенная прежняя версия для существующих установок.",
+          pyBtn: "Скачать Python-версию"
         }
       };
-      function applyLang() {
+
+      function applyUI() {
         var d = T[lang];
         document.getElementById("btnLang").textContent = d.btn;
         document.getElementById("tTitle").textContent = d.title;
@@ -153,31 +268,86 @@
         document.getElementById("tNotesTitle").textContent = d.notesTitle;
         document.getElementById("tWarnTitle").textContent = d.warnTitle;
         document.getElementById("tWarnList").innerHTML = d.warnHtml;
-        document.getElementById("downloadBtn").textContent = d.dl;
+
+        document.getElementById("appVersion").textContent = "C# v" + state.csVer + " · Python v" + state.pyVer;
+        document.getElementById("tCsLabel").textContent = d.csLabel + " (v" + state.csVer + ")";
+        document.getElementById("tCsBadge").textContent = d.csBadge;
+        document.getElementById("tCsSub").textContent = d.csSub;
+        document.getElementById("downloadBtnCs").textContent = d.csBtn;
+        document.getElementById("fileInfoCs").textContent = "Windows 10 / 11 (64-Bit) · " + state.csName + state.csMb;
+
+        document.getElementById("tPyLabel").textContent = d.pyLabel + " (v" + state.pyVer + ")";
+        document.getElementById("tPyBadge").textContent = d.pyBadge;
+        document.getElementById("tPySub").textContent = d.pySub;
+        document.getElementById("downloadBtnPy").textContent = d.pyBtn;
+        document.getElementById("fileInfoPy").textContent = "Windows 10 / 11 (64-Bit) · " + state.pyName + state.pyMb;
       }
+
       document.getElementById("btnLang").addEventListener("click", function () {
         lang = lang === "de" ? "ru" : "de";
-        applyLang();
+        applyUI();
       });
+
+      applyUI();
 
       var GITHUB_REPO = "plett9994-png/ecbh-recorder";
       if (!location.hostname.endsWith("github.io")) return;
-      fetch("https://api.github.com/repos/" + GITHUB_REPO + "/releases/latest")
+
+      function isCSharpExe(name) {
+        var n = String(name || "").toLowerCase();
+        return n.endsWith(".exe") && (n.indexOf("csharp") !== -1 || n.indexOf("_cs_") !== -1 || n.indexOf("v3.") !== -1);
+      }
+
+      function extractVersion(name, fallbackTag) {
+        var m = String(name || "").match(/v(\d+\.\d+(?:\.\d+)?)/i);
+        if (m) return m[1];
+        return String(fallbackTag || "").replace(/^v/i, "");
+      }
+
+      fetch("https://api.github.com/repos/" + GITHUB_REPO + "/releases?per_page=10")
         .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (data) {
-          if (!data || !data.tag_name) return;
-          var ver = String(data.tag_name).replace(/^v/i, "");
-          document.getElementById("appVersion").textContent = ver;
-          if (data.body && data.body.trim()) {
-            document.getElementById("releaseNotes").textContent = data.body.trim().slice(0, 280);
+        .then(function (releases) {
+          if (!Array.isArray(releases) || !releases.length) return;
+
+          var csAsset = null, pyAsset = null, notesSet = false;
+
+          for (var i = 0; i < releases.length; i++) {
+            var rel = releases[i];
+            if (!notesSet && rel.body && rel.body.trim()) {
+              document.getElementById("releaseNotes").textContent = rel.body.trim().slice(0, 280);
+              notesSet = true;
+            }
+            var assets = Array.isArray(rel.assets) ? rel.assets : [];
+            for (var j = 0; j < assets.length; j++) {
+              var a = assets[j];
+              if (!a || !a.name || !a.browser_download_url) continue;
+              var lower = a.name.toLowerCase();
+              if (!lower.endsWith(".exe")) continue;
+
+              if (!csAsset && isCSharpExe(a.name)) {
+                csAsset = a;
+                var vCs = extractVersion(a.name, rel.tag_name);
+                if (vCs) state.csVer = vCs;
+              } else if (!pyAsset && !isCSharpExe(a.name)) {
+                pyAsset = a;
+                var vPy = rel.tag_name ? String(rel.tag_name).replace(/^v/i, "") : extractVersion(a.name, "");
+                if (vPy) state.pyVer = vPy;
+              }
+            }
+            if (csAsset && pyAsset) break;
           }
-          var assets = Array.isArray(data.assets) ? data.assets : [];
-          var exe = assets.find(function (a) { return a.name && a.name.toLowerCase().endsWith(".exe"); });
-          if (exe && exe.browser_download_url) {
-            document.getElementById("downloadBtn").href = exe.browser_download_url;
-            var mb = exe.size ? " (" + Math.round(exe.size / (1024 * 1024)) + " MB)" : "";
-            document.getElementById("fileInfo").textContent = "Windows 10 / 11 (64-Bit) · " + exe.name + mb;
+
+          if (csAsset) {
+            document.getElementById("downloadBtnCs").href = csAsset.browser_download_url;
+            state.csName = csAsset.name;
+            state.csMb = csAsset.size ? " (" + Math.round(csAsset.size / (1024 * 1024)) + " MB)" : "";
           }
+          if (pyAsset) {
+            document.getElementById("downloadBtnPy").href = pyAsset.browser_download_url;
+            state.pyName = pyAsset.name;
+            state.pyMb = pyAsset.size ? " (" + Math.round(pyAsset.size / (1024 * 1024)) + " MB)" : "";
+          }
+          applyUI();
         })
         .catch(function () {});
     })();

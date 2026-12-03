@@ -1,363 +1,818 @@
+
+Gemini
+Neuer Chat
+Mediathek
+Bilder
+Geplant
+Schüler*innen/Studierende
+
+Mehr
+Neues Notebook
+Migration von Python zu C#
+Eigenen Audio-Recorder selbst programmieren
+OM 651 Nockenwellenräder Gewinderichtung
+Chiptuning und Steuergeräte
+VW Tiguan Schlüssel anlernen
+Geld verdienen mit KI-Unterstützung
+Mit KI Geld verdienen
+Abgaswärmetauscher für Kaminöfen im Test
+Suche nach Jugendliederbuch erfolgreich
+Deutsche christliche Liederbücher Excel
+PowerShell-Skript zur OpenFileDialog-Korrektur
+Flutter gegen WPF und NAudio
+Vergleich zweier Recorder-Apps
+Automatisches Schneiden und Beschriften von Gottesdiensten
+WhatsApp-Audio an Gemini senden
+Lokale KI für Pausenerkennung
+Buderus-Ölbrenner zündet nur im Spaltzustand
+Diagnose Diesel-Motorschäden Orlando
+CPU-Auslastung auf dem PC anzeigen
+KI zur Code-Analyse und Bug-Beseitigung
+Schornsteinhöhe berechnen und planen
+Kupferrohre löten mit Heißluftpistole?
+Lottotipps für die nächste Ziehung
+Kosten und Dresscode im Orient-Express
+Ausrüstung für Beschallung im Freien
+Excel-Liste für Technikbestellungen erstellen
+
+Aktivitäten
+Behrensen, Coppenbrügge, Deutschland
+Basierend auf deinen Orten (Zuhause)
+Unterhaltung mit Gemini
+Gibt es noch irgendein Funktion, die bei uns nicht mit drinne ist, was ich übersehen habe, was wir nicht mitgemacht haben? Irgendwas.
+
+Funktional seid ihr bei der Aufnahme und Nachbearbeitung schon weiter als die andere C#-App – es gibt aber drei Dinge aus der anderen App und fünf echte Praxis-Helfer für den Gemeinde-Alltag, die in eurer v4.0 tatsächlich noch fehlen.
+
+Was die andere C#-App noch voraus hat
+Stiller 1-Klick-Auto-Updater (wie ClickOnce / Velopack): Die andere App prüft beim Start selbst auf neue Versionen, lädt sie im Hintergrund und startet direkt neu. Bei euch lädt man die neue Setup.exe noch von Hand über deine GitHub-Seite und klickt den Installer durch.
+
+Automatisches Fehlerpaket / Absturz-Meldung (wie Sentry): Die andere App sendet bei einem Absturz automatisch den Fehlerbericht an den Entwickler. Ihr habt zwar Serilog sauber lokal auf der Platte, aber noch keinen Knopf „Diagnose-ZIP erstellen“, mit dem ein Helfer am Gemeinde-PC Logs + Einstellungen mit einem Klick zum Weiterleiten einpacken kann.
+
+Nativer Splash-Screen beim Start: Eine reine WPF-App ist in unter einer Sekunde sichtbar. Durch WebView2 und den lokalen Server gibt es beim Start eine kurze Gedenksekunde – ein kleines natives Startfenster mit deinem Mikrofon-Logo würde das optisch komplett abfangen.
+
+Praxis-Funktionen, die noch gar nicht drin sind (aber im Alltag Gold wert sind)
+Stille- und Übersteuerungs-Alarm während der Aufnahme: Ihr erkennt bereits Treiber-Sprünge, aber noch keinen Stille-Alarm („Seit 15 Sekunden kein Pegel – Pult gemutet oder Dante-Routing vergessen?“) und keinen Clipping-Zähler (Warnung, wenn das Signal über −0,5 dBFS anschlägt). Gerade wenn mal jemand anderes am Rechner sitzt, rettet das ganze Aufnahmen.
+
+Automatisches Aufräumen alter Roh-WAVs: 24-Bit-WAV-Aufnahmen fressen über die Monate ordentlich Platz. Eine Einstellung wie „Roh-WAVs nach 30 Tagen automatisch löschen (nur wenn bereits exportiert)“ verhindert, dass die Festplatte am Gemeinde-PC irgendwann mitten im Gottesdienst voll läuft.
+
+WhatsApp-/Gemeinde-Übersicht automatisch mitexportieren: Nach dem Export automatisch eine kleine Uebersicht.txt (oder direkt in die Zwischenablage kopierbar) mit Datum, Prediger, Thema und allen Liedtiteln samt Laufzeit – ideal zum sofortigen Weiterleiten in die Gemeinde-Gruppe oder für eure Audio-Web-App.
+
+Multi-USB-Stick-Verteiler: Falls bei euch noch Geschwister USB-Sticks für den Gottesdienst abgeben: ein Knopf nach dem Export, der alle eingesteckten Wechseldatenträger erkennt, den fertigen Ordner in einem Rutsch auf alle Sticks kopiert und sie sauber abmeldet.
+
+Echte Mehrspur-Aufnahme (Multitrack über ASIO/Dante): Aktuell nehmt ihr eine Stereo-Summe auf (plus optional Backup-Ton-Sync). Getrennte Spuren (z. B. Kanzel/Sprache separat von Chor/Instrumenten) sind für die schnelle Sonntags-MP3 nicht nötig, wären aber für Konzerte, Hörspiele oder spätere Nachmischungen ein echtes Extra.
+
+Kurz auf dem Zettel (noch offen aus dem aktuellen Stand)
+Bevor du überhaupt etwas Neues dazubaust, stehen nur noch zwei offene Baustellen von heute an: der automatische Whisper-Start bei leeren Lied-Tracks und der saubere Durchlauf der app.ico im Build. Alles andere aus dem Pflichtenheft für v4.0 ist bereits komplett drin.
+
+Sollen wir den Stille-/Clipping-Alarm und das automatische WAV-Aufräumen direkt für v4.1 einplanen?
+
+Ja
+Ja, dann räum diese Punkte auf und diese fünf Punkte, was ich erzählt habe, kannst du auch schon mit einbauen. Werde ich heute Abend dann testen bzw. den ganzen Tag jetzt zur Arbeit. Kann aber einiges noch mit dir erledigen. Das, was mich speziell notwendig ist, du einfach schreiben und ich dann entscheide, was wir weitermachen. Genau. Diese Praxis-Tipps musst du alle mit reinpacken. Automatische Fehlermeldung an den Entwickler wäre nicht schlecht, dass ich dann direkt diese Fehler bekomme. Können wir mit einbauen. Finde ich sogar gut. Und sonst kannst du sagen noch was. Also mehrspurig brauchen wir erstmal wirklich nicht. Vielleicht irgendwann mit dem fünften, sechsten Update, also V5, V6 irgendwo da später. Jetzt müssen wir erstmal diese Basis komplett entwickeln und sauber testen. Genau, V4.1 können wir machen und müssen dann noch so machen, dass wir das als Update hochladen, dass es automatisch sich updatet. Wenn das so eine Möglichkeit ist, ich habe nur den Google Cloud, also Google Speicher. Ich habe nichts anderes momentan. Wenn das darüber möglich wäre, dann können wir machen. Oder schlag was anderes vor. GitHub werde ich das so lassen auch so beide gleich pflegen. Und diese Startseite bei GitHub, wo wir auswählen können, welche Version wir runterladen, die hat sich gestern extrem verändert. Die müssen wir wieder aufräumen. Da werde ich dir noch Sachen hinschicken, was du da aufräumen sollst.
+
+Der Plan für v4.1.0 steht damit sauber – Mehrspur bleibt bewusst für v5/v6 geparkt, bis diese Basis im Alltag bombenfest läuft.
+
+Da du unterwegs schon die wichtigsten Weichen stellen willst, findest du hier die komplette v4.1-Liste und direkt darunter die 3 Punkte, die du heute kurz entscheiden kannst, bevor wir es heute Abend sauber in deinen Code einbauen.
+
+Umfang für v4.1.0
+1. Offene Baustellen zuerst aufräumen
+
+Whisper-Autostart-Fix: Beheben, warum leere Lied-/Gedicht-Tracks nach Ablauf der Wartezeit erst per Klick auf das Suchsymbol starten.
+
+app.ico-Build-Fix: Saubere 32-Bit-ARGB-DIB-Icon-Erzeugung (ohne PNG-Header-Problem), damit csc.exe nicht mehr mit CS7065 abbricht.
+
+2. Neue Praxis-Funktionen
+
+Stille- & Übersteuerungs-Alarm: Optische Warnung (und optional Hinweis-Ton), wenn während einer laufenden Aufnahme z. B. 15 s kein Pegel ankommt (Pult gemutet / Routing vergessen), plus Clipping-Zähler ab > −0,5 dBFS.
+
+Automatisches WAV-Aufräumen: Löscht alte Roh-WAVs nach konfigurierbaren Tagen (z. B. 30 Tage) – aber strikt nur, wenn die Session bereits erfolgreich exportiert wurde.
+
+WhatsApp-/Gemeinde-Übersicht: Erzeugt beim Export automatisch eine Uebersicht.txt plus 1-Klick-Button „Für WhatsApp kopieren“ (Datum, Prediger, Thema, alle Liedtitel inkl. Laufzeit).
+
+Multi-USB-Stick-Verteiler: Erkennt nach dem Export alle eingesteckten USB-Sticks, kopiert den fertigen Ordner in einem Rutsch auf alle Sticks und zeigt an, wann sie sicher entfernt werden können.
+
+Nativer Splash-Screen: Kleines Startfenster mit deinem neuen Mikrofon-Logo, das die kurze WebView2-Ladesekunde sauber überbrückt.
+
+Auto-Updater & Fehlerbericht: Siehe deine Entscheidungen unten.
+
+Deine Entscheidungen für heute (einfach kurz antworten)
+1. Auto-Updater: GitHub Releases statt Google Drive (klare Empfehlung)
+Google Drive taugt für automatische .exe-Updates leider schlecht, weil Google bei größeren .exe-Dateien eine HTML-Virenscan-Warnseite dazwischenschaltet und sich die Datei-Links bei jedem Upload ändern.
+
+Da du GitHub Releases ohnehin pflegst, ist das der deutlich bessere und komplett kostenlose Weg:
+
+Die App prüft beim Start automatisch die GitHub-API (plett9994-png/ecbh-recorder/releases/latest).
+
+Gibt es eine neuere Version (v4.1.0 > v4.0.0), erscheint oben ein Banner „Update verfügbar – Jetzt installieren“.
+
+Ein Klick lädt die Setup-EXE im Hintergrund, führt Inno Setup still im Hintergrund aus (/VERYSILENT /SUPPRESSMSGBOXES) und startet die App danach direkt neu. Null Zusatzpflege für dich.
+
+2. Automatische Fehlermeldung an dich – welcher Weg passt dir besser?
+
+Option	Wie es funktioniert	Vorteil	Aufwand
+A) Sentry (Free) (wie die andere C#-App)	Kostenloser Account (bis 5.000 Meldungen/Monat), NuGet-Paket in die App	Kompletter Absturzbericht + exakte Code-Zeile + E-Mail/App-Push	5 Min. Account anlegen, DSN-Link eintragen
+B) Telegram-Bot	App schickt Absturz + letzte 30 Log-Zeilen direkt in einen privaten Telegram-Chat an dich	Landet sofort auf deinem Handy, null Dashboard nötig	2 Min. über @BotFather
+C) Diagnose-ZIP (Offline)	Knopf in den Einstellungen packt Logs + settings.json als ZIP zum Weiterleiten	Funktioniert auch ohne Internet am Gemeinde-PC	Immer automatisch mit dabei
+Empfehlung: Option A (Sentry) oder Option B (Telegram) – jeweils kombiniert mit Option C als Offline-Fallback.
+
+3. GitHub-Startseite (index.html)
+Schick mir einfach zwischendurch einen Screenshot oder Stichpunkte, was sich gestern zerschossen hat und was auf der Download-Seite raus bzw. anders soll – die ziehen wir dann direkt wieder gerade.
+
+Für heute Abend am PC (damit ich v4.1 fehlerfrei auf deinen echten Stand baue)
+Weil in diesem Arbeitsbereich aktuell nur die letzten zwei kleinen Patch-ZIPs liegen und nicht deine komplette aktuelle Core\-Codebasis von D:\ECBHRecorder_CS, reicht heute Abend dieser eine PowerShell-Befehl, um mir deinen aktuellen Quellcode (ohne große WAVs/Binaries) als kleine ZIP zum Hochladen zu packen:
+
+PowerShell
+cd D:\ECBHRecorder_CS
+Compress-Archive -Path Core\*.cs, WebUI\*, Program.cs, MainWindow.cs, ECBHRecorder.csproj, ECBHRecorder_Setup.iss, bauen_cs.bat -DestinationPath "$env:USERPROFILE\Downloads\ECBHRecorder_Stand_v4.0.zip" -Force
+Damit sehe ich auch sofort die exakte Ursache für den Whisper-Autostart und baue dir das komplette v4.1.0-Paket passgenau ohne Bruchstellen.
+
+Welchen Weg willst du bei den Fehlermeldungen (Sentry oder Telegram) – und sollen wir den Auto-Updater wie vorgeschlagen direkt über GitHub Releases laufen lassen?
+
+Also so ähnlich muss die aussehen, halt mit unserer Information. Name muss auch unsere bleiben, bitte BH Audio Recorder. Kein Gottesdienst die Name, so das muss auch unser alles bleiben. Und unten einfach paar, also drei Möglichkeiten, drei verschiedene Versionen, was man runterladen kann. Und plus wir haben jetzt so eine Riesenbeschreibung für jeden einzelnen Bereich, das ist nicht notwendig. Und der Hersteller muss und die andere und plus wir hatten schon mal vor Version gehabt, da war auch Russisch umstellbar, dass diese Startseite auch auf Russisch stellbar ist, dass Russischsprachige auch verstehen, was sie runterladen. So muss auch die aussehen.
+
+Deine neue index.html ist fertig:
+
+HTML-Symbol
+index
+ HTML 
+Sie orientiert sich im Stil direkt an deinem Screenshot (heller Hintergrund, eine zentrierte weiße Karte, dunkelblaue Überschrift und runde Buttons), komplett ohne überladene Textblöcke und sauber auf euer Projekt angepasst:   
+57487.jpg
+
+Eure Angaben: Überschrift ECBH Audio-Recorder (für Windows (64-Bit) – ohne „Gottesdienst Diener“), darunter kompakt Name, Version (zieht sich automatisch die aktuellste v4-Version von GitHub) und Herausgeber: David Plett – ECBH Hameln.
+
+Kurzer Text statt Riesenbeschreibung: Nur zwei knappe Sätze zur Erklärung, direkt gefolgt von den Downloads.
+
+3 Versionen zur Auswahl: Großer dunkelblauer Hauptbutton für Version 4.0 (.NET 11 – Empfohlen), darunter unter „Weitere Versionen“ zwei schlanke Buttons für Version 3.0 (.NET 8) und Version 2.5 (Python) – alle Links und Dateigrößen (MB) werden automatisch aus deinen GitHub Releases geladen.
+
+Deutsch / Russisch (DE | RU): Oben rechts auf der Karte umschaltbar (erkennt bei russisch eingestellten Browsern auch automatisch Russisch und merkt sich die Auswahl).
+
+Kurz auf GitHub austauschen
+Öffne dein Repo plett9994-png/ecbh-recorder auf GitHub, klicke auf Add file → Upload files und lade die neue index.html hoch (ersetzt die alte automatisch) – oder öffne index.html, klicke auf den Stift und füge den Inhalt ein.
+
+Auf Commit changes klicken und nach ca. 30–60 Sekunden [https://plett9994-png.github.io/ecbh-recorder/](https://plett9994-png.github.io/ecbh-recorder/) neu laden.
+
+Wenn du am Text für den Herausgeber (z. B. nur ECBH · David Plett ohne Ortsnamen) oder an den Beschriftungen der Buttons noch etwas anders haben willst, sag kurz Bescheid.
+
+Schülerhütte Berghaus am Spitz B, Hannover
+
+Da hat die Spracherkennung deine Nachricht gerade komplett verdreht – es ist nur Buchstabensalat angekommen.
+
+Falls das für die Download-Seite (index.html) gedacht war: Sag kurz nochmal deutlich (oder tipp es kurz ein), was genau bei Herausgeber: stehen soll – zum Beispiel:
+
+David Plett – ECBH Hameln (steht aktuell drin)
+
+D. Plett – ECBH Hameln
+
+ECBH · David Plett
+
+oder nur ECBH
+
+Falls du dagegen wirklich einen bestimmten Ort gesucht hast, tipp den Namen am besten kurz ein, dann schaue ich direkt nach.
+
+Da muss David Platt EZB Hannover und nicht haben.
+
+Geändert – in der neuen index.html steht jetzt überall (auf Deutsch und Russisch) David Plett – ECBH Hannover statt Hameln:
+
+HTML-Symbol
+index
+ HTML 
+Einfach direkt auf GitHub hochladen und committen, dann zieht die Download-Seite das innerhalb einer Minute automatisch nach.
+
+HTB Hannover
+
+Die Spracherkennung verschluckt bei den Abkürzungen gerade vermutlich wieder die Buchstaben – aktuell steht in der index.html David Plett – ECBH Hannover.   
+index.html
+
+Tipp mir kurz nur die exakte Schreibweise ein, dann aktualisiere ich die Datei sofort:
+
+David Plett – ECB Hannover
+
+David Plett – EChB Hannover
+
+David Plett – HTB Hannover (falls es wirklich HTB heißen soll)
+
+Soll dein Name (David Plett –) davor stehen bleiben oder soll dort nur das Kürzel mit Hannover stehen?
+
+ECB Hannover TT. David Plett
+
+Deine aktualisierte index.html ist fertig:
+
+HTML-Symbol
+index
+ HTML 
+Bei Herausgeber (auf Deutsch und Russisch) steht jetzt überall ECB Hannover – TT. David Plett – Name (ECBH Audio-Recorder) und die drei Download-Versionen bleiben unverändert. Einfach auf GitHub hochladen und committen, dann ist die Startseite sofort aktuell.
+
+automatische Fehlermeldung nehmen wir echt den Telegram Bot und für den späteren Linkverteilung kann man das über Google Speicher machen, weil ich würde den GitHub so lassen und den neue Version nur als über Google verteilen mit der gleiche Startseite und so weiter oder mit den Beschreibung für die Zukunft und so weiter.
+
+Telegram-Bot für die automatischen Fehlermeldungen ist die beste Wahl für euren Alltag – du siehst sofort auf dem Handy, wenn am Gemeinde-PC etwas knallt, inklusive Version, Fehlerstelle und den letzten Log-Zeilen.
+
+1. Telegram-Bot heute schon in 2 Minuten am Handy vorbereiten
+Das kannst du zwischendurch direkt in Telegram erledigen, dann bauen wir es heute Abend direkt in v4.1 ein:
+
+In Telegram nach @BotFather suchen und starten.
+
+/newbot senden, einen Namen vergeben (z. B. ECBH Recorder Log) und einen Benutzernamen mit bot am Ende (z. B. ecbh_recorder_log_bot).
+
+Den API-Token (sieht ungefähr so aus: 123456789:AAH...) kopieren und sicher ablegen.
+
+Deinen neuen Bot in Telegram öffnen und einmal auf Starten klicken (damit er dir schreiben darf).
+
+Deine Chat-ID holen: Entweder kurz @userinfobot starten (zeigt dir sofort deine numerische ID) oder im Browser [https://api.telegram.org/botDEIN_TOKEN/getUpdates](https://api.telegram.org/botDEIN_TOKEN/getUpdates) aufrufen und die Zahl bei "chat":{"id":...} notieren.
+
+Hinweis zur Sicherheit: Den Token und deine Chat-ID bauen wir nicht offen ins GitHub-Repo ein, sondern binden sie erst beim lokalen Build (bauen_cs.bat) ein bzw. über eine nicht mit hochgeladene Konfigurationsdatei. Das Offline-Diagnose-ZIP bauen wir zusätzlich als Fallback ein, falls der PC mal kein Internet hat.
+
+2. Neue Versionen über Google Speicher + gleiche Startseite
+Das lässt sich sehr sauber trennen: GitHub bleibt für die Startseite (index.html) und die alten Stände, und alle neuen Setup-EXEs ab v4.1 liegen auf deinem Google Drive.
+
+Einen technischen Haken bei Google Drive müssen wir dabei direkt mit einplanen: Bei größeren .exe-Dateien schiebt Google beim automatischen Herunterladen oft eine HTML-Warnseite („Datei konnte nicht auf Viren geprüft werden“) dazwischen. Ein normaler stummer Auto-Updater würde dann versehentlich diese HTML-Seite statt der .exe laden.
+
+Die saubere Lösung mit einer kleinen version.json:
+Wir legen eine winzige Textdatei version.json an (z. B. direkt neben der index.html oder als geteilte Datei auf Google Drive – unter 1 KB, da meckert Google nie). Darin stehen nur:
+
+Aktuelle Versionsnummer (z. B. 4.1.0)
+
+Kurze Neuerungen auf Deutsch und Russisch
+
+Dein Google-Drive-Download-Link (und optional die Dateigröße in MB)
+
+Was dadurch automatisch passiert:
+
+Startseite (index.html): Liest beim Öffnen automatisch die version.json, zeigt die neue Versionsnummer samt kurzer Beschreibung (DE/RU) an und verlinkt den Hauptbutton direkt auf deine neue Datei im Google Speicher.
+
+Update-Prüfung in der App: Beim Start prüft der Recorder die version.json. Ist eine höhere Version eingetragen, erscheint oben das Update-Banner mit den Neuerungen.
+
+Download mit Sicherheitsnetz: Beim Klick auf „Update laden“ versucht die App zuerst den direkten Google-Download ([drive.usercontent.google.com/download?id=...&export=download&confirm=t](https://drive.usercontent.google.com/download?id=...&export=download&confirm=t)) und prüft anhand der ersten Bytes (MZ-Header), ob es wirklich eine echte .exe ist. Klappt es, startet das Setup automatisch im Hintergrund. Schiebt Google doch mal seine Warnseite dazwischen, öffnet die App automatisch den Download-Link im Browser, sodass ein Klick auf „Trotzdem herunterladen“ reicht.
+
+Dein Aufwand bei jedem künftigen Update:
+
+Neue Setup.exe in Google Drive hochladen und auf „Jeder mit dem Link (Betrachter)“ stellen.
+
+Datei-ID/Link, Versionsnummer und 2–3 Stichpunkte in der version.json aktualisieren – fertig. Startseite und alle installierten Apps ziehen das sofort nach.
+
+Wenn du heute Abend am PC bist, brauchst du mir nur die Quellcode-ZIP (ECBHRecorder_Stand_v4.0.zip) rüberzuschicken – Token und Chat-ID brauchst du mir gar nicht in den Chat zu schreiben, dafür bauen wir einfach eine kleine lokale Datei (z. B. telegram_secret.json in D:\ECBHRecorder_CS\), in die du beides selbst einträgst. Sollen wir die index.html direkt so vorbereiten, dass sie schon auf version.json + Google Drive umschaltet, sobald v4.1 da ist?
+
+achte
+
+Da ist wohl nur ein einzelnes Wort durchgekommen – die Spracherkennung hat den Rest abgeschnitten.
+
+Meintest du „Mach das“ (dass ich die index.html + version.json für Google Drive direkt vorbereite), oder wolltest du noch etwas ergänzen mit „Achte darauf, dass …“?
+
+Ja, mach.
+
+Deine beiden fertigen Dateien für die GitHub-Startseite und die spätere Verteilung über Google Drive sind bereit:
+
+Startseite (index.html)
+
+HTML-Symbol
+index
+ HTML 
+Versionsdatei (version.json)
+
+JSON-Symbol
+version
+ JSON 
+Was jetzt automatisch zusammenspielt
+Sofort einsatzbereit: Solange download_url und gdrive_file_id in der version.json leer sind, zieht sich index.html automatisch weiter die aktuelle v4.0.0 (sowie v3.0 und v2.5) aus deinen GitHub Releases. Herausgeber steht überall auf ECB Hannover – TT. David Plett, inklusive DE / RU-Umschaltung.
+
+Umstellung auf Google Drive ab v4.1: Sobald du später einen Google-Drive-Freigabelink in download_url (oder nur die Datei-ID in gdrive_file_id) einträgst, wandelt index.html ihn automatisch in einen Direkt-Download-Link (drive.usercontent.google.com) um und schaltet den blauen Hauptbutton sofort darauf um.
+
+Kurze Neuerungen (optional): Sobald du in version.json unter notes_de und notes_ru 2–3 kurze Stichpunkte einträgst, erscheint auf der Karte automatisch eine kompakte Box „Neu in Version 4.1.0“ (bzw. russisch „Новое в версии 4.1.0“). Bleiben die Listen leer, bleibt die Karte so schlicht wie im Screenshot.
+
+Basis für den Auto-Updater: Genau diese version.json unter [https://plett9994-png.github.io/ecbh-recorder/version.json](https://plett9994-png.github.io/ecbh-recorder/version.json) lassen wir ab v4.1 auch direkt vom Recorder auslesen — du pflegst künftig also nur noch eine einzige Datei.
+
+Einmalig auf GitHub hochladen & später updaten
+Beide Dateien (index.html und version.json) in dein Repo plett9994-png/ecbh-recorder hochladen und committen.
+
+Wenn v4.1.0 fertig auf Google Drive liegt (Freigabe: „Jeder mit dem Link – Betrachter“), öffnest du auf GitHub nur noch die version.json mit dem Stift und trägst deine neuen Daten ein:
+
+JSON
+{
+  "version": "4.1.0",
+  "release_date": "2026-12-03",
+  "runtime": ".NET 11",
+  "size_mb": "95",
+  "download_url": "https://drive.google.com/file/d/DEINE_DATEI_ID/view?usp=sharing",
+  "gdrive_file_id": "",
+  "notes_de": [
+    "Stille- & Übersteuerungs-Alarm während der Aufnahme",
+    "Automatische Titel-Erkennung (Whisper) korrigiert",
+    "WhatsApp-Übersicht & Multi-USB-Verteiler"
+  ],
+  "notes_ru": [
+    "Сигнал тишины и перегрузки во время записи",
+    "Исправлен автозапуск распознавания названий (Whisper)",
+    "Сводка для WhatsApp и копирование на несколько USB"
+  ],
+  "other_versions": {
+    "v3": { "version": "", "download_url": "", "size_mb": "" },
+    "py": { "version": "", "download_url": "", "size_mb": "" }
+  }
+}
+Heute Abend bauen wir dann auf Basis deiner Quellcode-ZIP die komplette v4.1.0 inklusive Telegram-Fehlerbot und Auto-Updater genau gegen diese version.json.
+
+So, sag mir, was soll ich dir hinschicken, damit du das V 4.1 anfangen kannst?
+
+Am wichtigsten ist nur eine einzige kleine ZIP-Datei mit deinem aktuellen Quellcode – alles andere ist optional.
+
+1. Pflicht: Aktueller Quellcode als ZIP
+Führe diese drei Zeilen in PowerShell aus. Das packt nur deinen Code (Core, WebUI, .cs, .csproj, .iss, .bat) sauber mit Ordnerstruktur und lässt alle großen Ordner (Whisper, bin, obj, Output, Aufnahmen) automatisch weg:
+
+PowerShell
+cd D:\ECBHRecorder_CS
+$items = Get-ChildItem | Where-Object { $_.Name -in @('Core', 'WebUI') -or $_.Extension -in @('.cs', '.csproj', '.iss', '.bat', '.manifest') }
+Compress-Archive -Path $items.FullName -DestinationPath "$env:USERPROFILE\Downloads\ECBHRecorder_Stand_v4.0.zip" -Force
+Danach liegt in deinem Downloads-Ordner die ECBHRecorder_Stand_v4.0.zip (nur ein paar Hundert KB groß) – die einfach hier hochladen.
+
+2. Optional (wenn du es gerade da hast)
+Dein Mikrofon-Bild (PNG/JPG): Dann baue ich dir direkt eine saubere app.ico (ohne den CS7065-Compilerfehler) und nutze dasselbe Bild für den nativen Splash-Screen beim Start.
+
+Letzte Log-Datei aus Daten\ (z. B. ecbh_recorder.log): Nur falls du gerade drankommst – die Ursache für den Whisper-Autostart finde ich aber sehr wahrscheinlich schon direkt im Code.
+
+3. Bitte nicht mit schicken
+Keinen Telegram-Token und keine Chat-ID hier in den Chat schreiben. Ich baue dafür eine kleine lokale Datei (telegram_secret.json + Vorlage), in die du beides einfach selbst auf deinem PC einträgst, bevor du bauen_cs.bat startest.
+
+Keine großen Ordner (Whisper\, Publish_Standalone\, Output\, bin\, obj\, WAV-Aufnahmen).
+
+Sobald die ECBHRecorder_Stand_v4.0.zip da ist, schaue ich zuerst nach dem Whisper-Autostart-Bug und ziehe dann alle v4.1-Funktionen direkt sauber auf deinen Stand drauf.
+
+
+
+
+
+Gemini ist eine KI und kann Fehler machen, auch bei Informationen über Personen. Datenschutz und GeminiWird in einem neuen Fenster geöffnet
+
+Packaging project files into an archive
 <!DOCTYPE html>
 <html lang="de">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ECBH Audio-Recorder – Download</title>
+  <title>ECBH Audio-Recorder für Windows</title>
   <style>
     :root {
-      --bg: #0b0e14;
-      --card: #141b28;
-      --card-alt: #182234;
-      --border: #263248;
-      --text: #eef3fb;
-      --muted: #93a4bd;
-      --accent: #3b82f6;
-      --green: #22c55e;
-      --green-dark: #16a34a;
-      --amber: #f59e0b;
+      --bg-top: #eff4f9;
+      --bg-bottom: #e5edf6;
+      --card: #ffffff;
+      --primary: #1b4978;
+      --primary-hover: #14395e;
+      --text: #2d3748;
+      --muted: #64748b;
+      --border: #dce5ef;
+      --soft-bg: #f4f7fb;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top, #131c30 0%, var(--bg) 62%);
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
       color: var(--text);
       min-height: 100vh;
-      padding: 36px 18px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
       line-height: 1.5;
     }
-    .wrap {
-      max-width: 1080px;
-      margin: 0 auto;
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border-radius: 20px;
+      padding: 24px 28px 28px;
+      box-shadow: 0 12px 32px rgba(27, 73, 120, 0.09), 0 2px 6px rgba(15, 23, 42, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.8);
     }
-    header {
-      text-align: center;
-      margin-bottom: 34px;
-    }
-    .badge-top {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(59, 130, 246, 0.14);
-      border: 1px solid rgba(59, 130, 246, 0.4);
-      color: #93c5fd;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 14px;
-    }
-    h1 {
-      font-size: clamp(28px, 4.5vw, 42px);
-      font-weight: 800;
-      letter-spacing: -0.02em;
+
+    .top-bar {
+      display: flex;
+      justify-content: flex-end;
       margin-bottom: 10px;
     }
-    .subtitle {
-      color: var(--muted);
-      font-size: 16px;
-      max-width: 680px;
-      margin: 0 auto;
-    }
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-      align-items: stretch;
-    }
-    @media (max-width: 880px) {
-      .cards { grid-template-columns: 1fr; }
-    }
-    .card {
-      background: var(--card);
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--soft-bg);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px 20px;
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      color: var(--primary);
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      color: #475569;
+      font-size: 15.5px;
+      font-weight: 600;
+    }
+
+    .meta-list {
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      position: relative;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
+      gap: 11px;
+      margin-bottom: 22px;
+      font-size: 15.5px;
     }
-    .card.featured {
-      background: linear-gradient(180deg, rgba(34, 197, 94, 0.10) 0%, var(--card) 42%);
-      border: 1.5px solid rgba(34, 197, 94, 0.65);
-      box-shadow: 0 14px 36px rgba(22, 163, 74, 0.18);
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      line-height: 1.4;
     }
-    .card-top {
+
+    .meta-label {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .meta-value {
+      color: var(--text);
+    }
+
+    .desc {
+      text-align: center;
+      font-size: 15px;
+      color: #334155;
+      margin-bottom: 24px;
+      line-height: 1.55;
+    }
+
+    .btn-primary {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      text-decoration: none;
+      background: var(--primary);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 13px 22px;
+      font-size: 16px;
+      font-weight: 700;
+      box-shadow: 0 6px 16px rgba(27, 73, 120, 0.26);
+      transition: background 0.15s ease, transform 0.08s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .btn-sub {
+      font-size: 11.5px;
+      font-weight: 500;
+      opacity: 0.88;
+      margin-top: 2px;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 20px 0 12px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .alt-versions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn-alt {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-    }
-    .pill {
-      font-size: 11.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 4px 10px;
-      border-radius: 999px;
+      width: 100%;
+      text-decoration: none;
+      background: var(--soft-bg);
+      color: var(--primary);
       border: 1px solid var(--border);
-      color: var(--muted);
-      background: rgba(255, 255, 255, 0.03);
-    }
-    .pill.rec {
-      background: rgba(34, 197, 94, 0.18);
-      border-color: var(--green);
-      color: #86efac;
-    }
-    .pill.prev {
-      background: rgba(59, 130, 246, 0.15);
-      border-color: rgba(59, 130, 246, 0.5);
-      color: #93c5fd;
-    }
-    .pill.legacy {
-      background: rgba(245, 158, 11, 0.14);
-      border-color: rgba(245, 158, 11, 0.45);
-      color: #fcd34d;
-    }
-    .ver-tag {
-      font-family: Consolas, monospace;
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-    .card h2 {
-      font-size: 21px;
-      font-weight: 800;
-    }
-    .card p.desc {
+      border-radius: 999px;
+      padding: 10px 16px;
       font-size: 13.5px;
+      font-weight: 700;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-alt:hover {
+      background: #eaf1f8;
+      border-color: #bfd0e4;
+    }
+
+    .btn-alt-meta {
+      font-size: 12px;
+      font-weight: 500;
       color: var(--muted);
+      white-space: nowrap;
     }
-    ul.feats {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      font-size: 13.5px;
-      flex: 1;
-    }
-    ul.feats li {
-      display: flex;
-      gap: 8px;
-      align-items: flex-start;
-    }
-    .meta-box {
-      font-family: Consolas, monospace;
+
+    .footer-note {
+      margin-top: 18px;
+      text-align: center;
       font-size: 12px;
       color: var(--muted);
-      background: rgba(11, 14, 20, 0.65);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 8px 10px;
-      word-break: break-all;
+      line-height: 1.45;
     }
-    .dl-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 15px;
-      padding: 13px 16px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card-alt);
-      color: var(--text);
-      transition: transform 0.08s ease, filter 0.12s ease;
-    }
-    .dl-btn:hover { filter: brightness(1.14); }
-    .dl-btn:active { transform: translateY(1px); }
-    .dl-btn.primary {
-      background: linear-gradient(145deg, var(--green), var(--green-dark));
-      border-color: #4ade80;
-      color: #03210e;
-    }
-    .dl-btn.secondary {
-      background: #1e3a8a;
-      border-color: #3b82f6;
-      color: #eff6ff;
-    }
-    .dl-btn.disabled {
-      opacity: 0.55;
-      pointer-events: none;
-    }
-    .footer {
-      margin-top: 28px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .footer a {
-      color: #93c5fd;
+
+    .footer-note a {
+      display: inline-block;
+      margin-top: 6px;
+      color: var(--primary);
       text-decoration: none;
       font-weight: 600;
     }
-    .footer a:hover { text-decoration: underline; }
+
+    .footer-note a:hover {
+      text-decoration: underline;
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
+  <main class="card">
+    <div class="top-bar">
+      <div class="lang-switch" role="group" aria-label="Sprache / Язык">
+        <button type="button" class="lang-btn active" id="btnLangDe">DE</button>
+        <button type="button" class="lang-btn" id="btnLangRu">RU</button>
+      </div>
+    </div>
+
     <header>
-      <div class="badge-top">🎙️ Windows 10 / 11 (64-Bit) · Standalone-Installer</div>
-      <h1>ECBH Audio-Recorder</h1>
-      <p class="subtitle">
-        Wähle die gewünschte Version für deinen Rechner aus. Alle Installer bringen sämtliche benötigten Dateien direkt mit.
-      </p>
+      <h1 id="tTitle">ECBH Audio-Recorder</h1>
+      <div class="subtitle" id="tSubtitle">für Windows (64-Bit)</div>
     </header>
 
-    <section class="cards">
-      <!-- KARTE 1: v4.0 (.NET 11 – Empfohlen) -->
-      <article class="card featured">
-        <div class="card-top">
-          <span class="pill rec">✨ Empfohlen · Neu</span>
-          <span class="ver-tag" id="v4-ver">v4.0.0</span>
-        </div>
-        <h2>Version 4.0 (.NET 11)</h2>
-        <p class="desc">Neueste Studio-Generation mit verbesserter Klangqualität, Titeldatenbank und Editor-Workflow.</p>
-        <ul class="feats">
-          <li><span>✅</span><span><strong>WASAPI &amp; ASIO</strong> Aufnahme inkl. Treiber-Sprung-Erkennung</span></li>
-          <li><span>✅</span><span><strong>Titeldatenbank (6.272 Titel)</strong> mit Fuzzy-Suche &amp; Predigerliste</span></li>
-          <li><span>✅</span><span><strong>Mastering v4.0</strong> (−16/−14 LUFS, Sprach-Gate, De-Esser, Auto-Hall)</span></li>
-          <li><span>✅</span><span><strong>Multi-Ziel-Export</strong>, Absturz-Fortsetzung &amp; WAV/MP3 Drag &amp; Drop</span></li>
-          <li><span>✅</span><span><strong>Editor-Pfeile &amp; Startet bald</strong> (Autostart per Rechtsklick)</span></li>
-        </ul>
-        <div class="meta-box" id="v4-meta">Suche neuestes v4-Release…</div>
-        <a id="v4-btn" class="dl-btn primary" href="https://github.com/plett9994-png/ecbh-recorder/releases" target="_blank" rel="noopener">
-          ⬇️ v4.0 herunterladen
-        </a>
-      </article>
-
-      <!-- KARTE 2: v3.0 (.NET 8 – Vorgänger) -->
-      <article class="card">
-        <div class="card-top">
-          <span class="pill prev">C# Vorgänger</span>
-          <span class="ver-tag" id="v3-ver">v3.0.0</span>
-        </div>
-        <h2>Version 3.0 (.NET 8)</h2>
-        <p class="desc">Erste C#-Version mit WebView2-Oberfläche als bewährter Vorgänger zu v4.0.</p>
-        <ul class="feats">
-          <li><span>•</span><span>C# (.NET 8) + WebView2 ohne Python-Installation</span></li>
-          <li><span>•</span><span>FFmpeg-Export mit Auto-Hall (IR) &amp; 6-Band-Track-EQ</span></li>
-          <li><span>•</span><span>Anzeigetafel-API, MIDI, Whisper &amp; Auto-Split</span></li>
-          <li><span>•</span><span>Ideal als stabiles Backup neben v4.0</span></li>
-        </ul>
-        <div class="meta-box" id="v3-meta">Suche v3-Release…</div>
-        <a id="v3-btn" class="dl-btn secondary" href="https://github.com/plett9994-png/ecbh-recorder/releases" target="_blank" rel="noopener">
-          ⬇️ v3.0 herunterladen
-        </a>
-      </article>
-
-      <!-- KARTE 3: Python v2.5 (Klassisch) -->
-      <article class="card">
-        <div class="card-top">
-          <span class="pill legacy">Klassisch · Python</span>
-          <span class="ver-tag" id="py-ver">v2.5</span>
-        </div>
-        <h2>Python-Version (v2.5)</h2>
-        <p class="desc">Die frühere Python-Ausgabe für bestehende Installationen und ältere Systeme.</p>
-        <ul class="feats">
-          <li><span>•</span><span>Bekannte Python-Edition (v2.5.x)</span></li>
-          <li><span>•</span><span>Volle Unterstützung für bisherige Sessions &amp; Auto-Split</span></li>
-          <li><span>•</span><span>Für Rechner, die weiter auf der klassischen Basis bleiben sollen</span></li>
-        </ul>
-        <div class="meta-box" id="py-meta">Suche Python-Release…</div>
-        <a id="py-btn" class="dl-btn" href="https://github.com/plett9994-png/ecbh-recorder/releases" target="_blank" rel="noopener">
-          ⬇️ v2.5 herunterladen
-        </a>
-      </article>
+    <section class="meta-list">
+      <div class="meta-row">
+        <span class="meta-label" id="tLblName">Name:</span>
+        <span class="meta-value">ECBH Audio-Recorder</span>
+      </div>
+      <div class="meta-row">
+        <span class="meta-label" id="tLblVersion">Version:</span>
+        <span class="meta-value" id="metaVersion">4.0.0</span>
+      </div>
+      <div class="meta-row">
+        <span class="meta-label" id="tLblPublisher">Herausgeber:</span>
+        <span class="meta-value" id="tPublisherVal">ECB Hannover – TT. David Plett</span>
+      </div>
     </section>
 
-    <footer class="footer">
-      <div>Hinweis: Bei der ersten Installation ggf. unter Windows SmartScreen auf <strong>„Weitere Informationen → Trotzdem ausführen“</strong> klicken.</div>
-      <div>
-        <a href="https://github.com/plett9994-png/ecbh-recorder/releases" target="_blank" rel="noopener">
-          📦 Alle Releases &amp; Änderungsprotokolle auf GitHub ansehen
-        </a>
-      </div>
+    <p class="desc" id="tDesc">
+      Eigenständiges Installationsprogramm für Windows. Alle benötigten Komponenten sind bereits enthalten – einfach herunterladen, ausführen und direkt loslegen.
+    </p>
+
+    <a id="btnV4" class="btn-primary" href="https://github.com/plett9994-png/ecbh-recorder/releases" target="_blank" rel="noopener">
+      <span id="btnV4Text">Jetzt herunterladen</span>
+      <span class="btn-sub" id="btnV4Sub">v4.0.0 · Empfohlen (.NET 11)</span>
+    </a>
+
+    <div class="divider" id="tOtherTitle">Weitere Versionen</div>
+
+    <div class="alt-versions">
+      <a id="btnV3" class="btn-alt" href="https://github.com/plett9994-png/ecbh-recorder/releases" target="_blank" rel="noopener">
+        <span id="btnV3Text">Version 3.0 (.NET 8)</span>
+        <span class="btn-alt-meta" id="btnV3Meta">Vorgänger</span>
+      </a>
+      <a id="btnPy" class="btn-alt" href="https://github.com/plett9994-png/ecbh-recorder/releases" target="_blank" rel="noopener">
+        <span id="btnPyText">Version 2.5 (Python)</span>
+        <span class="btn-alt-meta" id="btnPyMeta">Klassisch</span>
+      </a>
+    </div>
+
+    <footer class="footer-note">
+      <div id="tSmartScreen">Hinweis: Bei Windows SmartScreen auf „Weitere Informationen → Trotzdem ausführen“ klicken.</div>
+      <a id="tAllReleases" href="https://github.com/plett9994-png/ecbh-recorder/releases" target="_blank" rel="noopener">
+        Alle Versionen auf GitHub ansehen
+      </a>
     </footer>
-  </div>
+  </main>
 
   <script>
-    (async function () {
+    (function () {
       const REPO = "plett9994-png/ecbh-recorder";
       const RELEASES_PAGE = `https://github.com/${REPO}/releases`;
 
+      const I18N = {
+        de: {
+          pageTitle: "ECBH Audio-Recorder für Windows",
+          subtitle: "für Windows (64-Bit)",
+          lblName: "Name:",
+          lblVersion: "Version:",
+          lblPublisher: "Herausgeber:",
+          publisherVal: "ECB Hannover – TT. David Plett",
+          desc: "Eigenständiges Installationsprogramm für Windows. Alle benötigten Komponenten sind bereits enthalten – einfach herunterladen, ausführen und direkt loslegen.",
+          dlNow: "Jetzt herunterladen",
+          recTag: "Empfohlen · .NET 11",
+          otherTitle: "Weitere Versionen",
+          v3Label: "Version 3.0 (.NET 8)",
+          v3Tag: "Vorgänger",
+          pyLabel: "Version 2.5 (Python)",
+          pyTag: "Klassisch",
+          smartScreen: "Hinweis: Bei Windows SmartScreen auf „Weitere Informationen → Trotzdem ausführen“ klicken.",
+          allReleases: "Alle Versionen auf GitHub ansehen"
+        },
+        ru: {
+          pageTitle: "ECBH Audio-Recorder для Windows",
+          subtitle: "для Windows (64-бит)",
+          lblName: "Название:",
+          lblVersion: "Версия:",
+          lblPublisher: "Издатель:",
+          publisherVal: "ECB Hannover – TT. David Plett",
+          desc: "Автономный установщик для Windows. Все необходимые компоненты уже включены — просто скачайте, запустите установку и начинайте работу.",
+          dlNow: "Скачать сейчас",
+          recTag: "Рекомендуемая · .NET 11",
+          otherTitle: "Другие версии",
+          v3Label: "Версия 3.0 (.NET 8)",
+          v3Tag: "Предыдущая",
+          pyLabel: "Версия 2.5 (Python)",
+          pyTag: "Классическая",
+          smartScreen: "Подсказка: при окне Windows SmartScreen нажмите «Подробнее → Выполнить в любом случае».",
+          allReleases: "Все версии на GitHub"
+        }
+      };
+
+      const savedLang = localStorage.getItem("ecbh_dl_lang");
+      let currentLang = savedLang === "ru" || savedLang === "de"
+        ? savedLang
+        : ((navigator.language || "").toLowerCase().startsWith("ru") ? "ru" : "de");
+
+      const found = { v4: null, v3: null, py: null };
+
       function fmtMb(bytes) {
         if (!bytes) return "";
-        return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+        return (bytes / (1024 * 1024)).toFixed(0) + " MB";
       }
 
-      function fmtDate(iso) {
-        if (!iso) return "";
-        const d = new Date(iso);
-        if (isNaN(d.getTime())) return "";
-        return d.toLocaleDateString("de-DE");
+      function extractVersion(name, tag, fallback) {
+        const m = String(name || "").match(/v(\d+\.\d+(?:\.\d+)?)/i) ||
+                  String(tag || "").match(/v?(\d+\.\d+(?:\.\d+)?)/i);
+        return m ? m[1] : fallback;
       }
 
-      function extractVersion(name, tag) {
-        const m = String(name || "").match(/v(\d+\.\d+(?:\.\d+)?)/i) || String(tag || "").match(/v?(\d+\.\d+(?:\.\d+)?)/i);
-        return m ? "v" + m[1] : (tag || "");
-      }
+      function render() {
+        const t = I18N[currentLang];
+        document.documentElement.lang = currentLang;
+        document.title = t.pageTitle;
 
-      function applyCard(prefix, hit, fallbackText) {
-        const verEl = document.getElementById(`${prefix}-ver`);
-        const metaEl = document.getElementById(`${prefix}-meta`);
-        const btnEl = document.getElementById(`${prefix}-btn`);
-        if (!hit) {
-          metaEl.textContent = fallbackText;
-          btnEl.href = RELEASES_PAGE;
-          return;
+        document.getElementById("btnLangDe").classList.toggle("active", currentLang === "de");
+        document.getElementById("btnLangRu").classList.toggle("active", currentLang === "ru");
+
+        document.getElementById("tSubtitle").textContent = t.subtitle;
+        document.getElementById("tLblName").textContent = t.lblName;
+        document.getElementById("tLblVersion").textContent = t.lblVersion;
+        document.getElementById("tLblPublisher").textContent = t.lblPublisher;
+        document.getElementById("tPublisherVal").textContent = t.publisherVal;
+        document.getElementById("tDesc").textContent = t.desc;
+        document.getElementById("tOtherTitle").textContent = t.otherTitle;
+        document.getElementById("tSmartScreen").textContent = t.smartScreen;
+        document.getElementById("tAllReleases").textContent = t.allReleases;
+
+        // Primary v4
+        const v4Ver = found.v4 ? extractVersion(found.v4.asset.name, found.v4.tag, "4.0.0") : "4.0.0";
+        const v4Mb = found.v4 ? fmtMb(found.v4.asset.size) : "";
+        document.getElementById("metaVersion").textContent = v4Ver;
+        document.getElementById("btnV4Text").textContent = t.dlNow;
+        document.getElementById("btnV4Sub").textContent =
+          `v${v4Ver} · ${t.recTag}${v4Mb ? " · " + v4Mb : ""}`;
+        const btnV4 = document.getElementById("btnV4");
+        if (found.v4) {
+          btnV4.href = found.v4.asset.browser_download_url;
+          btnV4.removeAttribute("target");
+        } else {
+          btnV4.href = RELEASES_PAGE;
         }
-        const ver = extractVersion(hit.asset.name, hit.tag);
-        if (ver) verEl.textContent = ver;
-        const details = [fmtMb(hit.asset.size), fmtDate(hit.date)].filter(Boolean).join(" · ");
-        metaEl.textContent = `${hit.asset.name}${details ? " (" + details + ")" : ""}`;
-        btnEl.href = hit.asset.browser_download_url;
-        btnEl.removeAttribute("target");
-        btnEl.textContent = `⬇️ ${ver || ""} herunterladen`.trim();
+
+        // Secondary v3
+        const v3Ver = found.v3 ? extractVersion(found.v3.asset.name, found.v3.tag, "3.0") : "3.0";
+        const v3Mb = found.v3 ? fmtMb(found.v3.asset.size) : "";
+        document.getElementById("btnV3Text").textContent =
+          currentLang === "ru" ? `Версия ${v3Ver} (.NET 8)` : `Version ${v3Ver} (.NET 8)`;
+        document.getElementById("btnV3Meta").textContent =
+          [t.v3Tag, v3Mb].filter(Boolean).join(" · ");
+        const btnV3 = document.getElementById("btnV3");
+        if (found.v3) {
+          btnV3.href = found.v3.asset.browser_download_url;
+          btnV3.removeAttribute("target");
+        } else {
+          btnV3.href = RELEASES_PAGE;
+        }
+
+        // Secondary Python v2.5
+        const pyVer = found.py ? extractVersion(found.py.asset.name, found.py.tag, "2.5") : "2.5";
+        const pyMb = found.py ? fmtMb(found.py.asset.size) : "";
+        document.getElementById("btnPyText").textContent =
+          currentLang === "ru" ? `Версия ${pyVer} (Python)` : `Version ${pyVer} (Python)`;
+        document.getElementById("btnPyMeta").textContent =
+          [t.pyTag, pyMb].filter(Boolean).join(" · ");
+        const btnPy = document.getElementById("btnPy");
+        if (found.py) {
+          btnPy.href = found.py.asset.browser_download_url;
+          btnPy.removeAttribute("target");
+        } else {
+          btnPy.href = RELEASES_PAGE;
+        }
       }
 
-      try {
-        const resp = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=25`);
-        if (!resp.ok) throw new Error("HTTP " + resp.status);
-        const releases = await resp.json();
+      document.getElementById("btnLangDe").addEventListener("click", () => {
+        currentLang = "de";
+        localStorage.setItem("ecbh_dl_lang", "de");
+        render();
+      });
 
-        const found = { v4: null, v3: null, py: null };
-        for (const rel of releases) {
-          if (rel.draft) continue;
-          const tag = (rel.tag_name || "").toLowerCase();
-          for (const asset of (rel.assets || [])) {
-            const low = (asset.name || "").toLowerCase();
-            if (!low.endsWith(".exe")) continue;
+      document.getElementById("btnLangRu").addEventListener("click", () => {
+        currentLang = "ru";
+        localStorage.setItem("ecbh_dl_lang", "ru");
+        render();
+      });
 
-            const item = { asset, tag: rel.tag_name || "", date: rel.published_at || "" };
-            const isCs = low.includes("csharp") || low.includes("_cs_") || low.includes("c#");
-            const isV4 = /v?4\.\d/.test(low) || (isCs && /v?4\.\d/.test(tag));
-            const isV3 = /v?3\.\d/.test(low) || (isCs && /v?3\.\d/.test(tag));
-            const isV2 = /v?2\.\d/.test(low) || low.includes("python") || (!isCs && /v?2\.\d/.test(tag));
+      render();
 
-            if (!found.v4 && isCs && isV4) found.v4 = item;
-            else if (!found.v3 && isCs && isV3) found.v3 = item;
-            else if (!found.py && !isCs && isV2) found.py = item;
-            else if (!found.py && !isCs && !isV4 && !isV3) found.py = item;
+      (async function loadReleases() {
+        try {
+          const resp = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=25`);
+          if (!resp.ok) return;
+          const releases = await resp.json();
+
+          for (const rel of releases) {
+            if (rel.draft) continue;
+            const tag = (rel.tag_name || "").toLowerCase();
+            for (const asset of (rel.assets || [])) {
+              const low = (asset.name || "").toLowerCase();
+              if (!low.endsWith(".exe")) continue;
+
+              const item = { asset, tag: rel.tag_name || "" };
+              const isCs = low.includes("csharp") || low.includes("_cs_") || low.includes("c#");
+              const isV4 = /v?4\.\d/.test(low) || (isCs && /v?4\.\d/.test(tag));
+              const isV3 = /v?3\.\d/.test(low) || (isCs && /v?3\.\d/.test(tag));
+              const isV2 = /v?2\.\d/.test(low) || low.includes("python") || (!isCs && /v?2\.\d/.test(tag));
+
+              if (!found.v4 && isCs && isV4) found.v4 = item;
+              else if (!found.v3 && isCs && isV3) found.v3 = item;
+              else if (!found.py && !isCs && isV2) found.py = item;
+              else if (!found.py && !isCs && !isV4 && !isV3) found.py = item;
+            }
           }
+          render();
+        } catch (e) {
+          // Fallback-Links auf GitHub Releases bleiben aktiv
         }
-
-        applyCard("v4", found.v4, "Noch nicht hochgeladen – öffnet GitHub Releases.");
-        applyCard("v3", found.v3, "Kein v3-Installer gefunden – öffnet GitHub Releases.");
-        applyCard("py", found.py, "Kein v2.5-Installer gefunden – öffnet GitHub Releases.");
-      } catch (e) {
-        ["v4", "v3", "py"].forEach((p) => {
-          const metaEl = document.getElementById(`${p}-meta`);
-          if (metaEl) metaEl.textContent = "Direkt über GitHub Releases verfügbar.";
-        });
-      }
+      })();
     })();
   </script>
 </body>
 </html>
+index.html
+index.html wird angezeigt.

@@ -1,5 +1,30 @@
 {
-  "version": "2.5.16",
-  "download_url": "https://github.com/plett9994-png/ecbh-recorder/releases/download/v2.5.16/ECBH_Recorder_V2.5_Setup.exe",
-  "notes": "V2.5.16: Schnellere 1-Block-Lied-Erkennung, nahtlose Aufnahme-Fortsetzung, flüssige Live-Wellenform, paralleler MP3-Export und Fehler-Logbuch."
+  "version": "4.1.0",
+  "release_date": "2026-12-03",
+  "runtime": ".NET 11",
+  "size_mb": "",
+  "download_url": "https://github.com/plett9994-png/ecbh-recorder/releases/download/v4.1.0/ECBHRecorder_CSharp_v4.1.0_Setup.exe",
+  "gdrive_file_id": "",
+  "notes_de": [
+    "Stille- & Übersteuerungs-Alarm während der Aufnahme",
+    "Sicherheits-Stopp (4 Std. / 3,9 GB) & automatischer Whisper-Start",
+    "WhatsApp-Übersicht, Multi-USB-Verteiler & Telegram-Diagnose"
+  ],
+  "notes_ru": [
+    "Сигнал тишины и перегрузки во время записи",
+    "Авто-стоп (4 ч / 3,9 ГБ) и исправленный автозапуск Whisper",
+    "Сводка для WhatsApp, копирование на USB и диагностика Telegram"
+  ],
+  "other_versions": {
+    "v3": {
+      "version": "",
+      "download_url": "",
+      "size_mb": ""
+    },
+    "py": {
+      "version": "",
+      "download_url": "",
+      "size_mb": ""
+    }
+  }
 }

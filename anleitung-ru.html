@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ECBH Audio-Recorder – Инструкция по работе</title>
+  <style>
+    :root {
+      --bg-top: #eff4f9;
+      --bg-bottom: #e5edf6;
+      --card: #ffffff;
+      --primary: #1b4978;
+      --primary-hover: #14395e;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #dce5ef;
+      --soft-bg: #f4f7fb;
+      --tip-bg: #eff6ff;
+      --tip-border: #2563eb;
+      --warn-bg: #fef3c7;
+      --warn-border: #d97706;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 14px 40px;
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 20px;
+      box-shadow: 0 12px 32px rgba(27, 73, 120, 0.09), 0 2px 6px rgba(15, 23, 42, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      overflow: hidden;
+    }
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 22px;
+      background: var(--soft-bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-left, .nav-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { background: #eaf1f8; border-color: #bfd0e4; }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+    .lang-switch {
+      display: inline-flex;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .lang-link {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .lang-link.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .hero {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 26px 28px;
+    }
+    .hero h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .hero .sub {
+      font-size: 15px;
+      color: #dbeafe;
+      margin-bottom: 10px;
+    }
+    .hero .meta {
+      font-size: 12.5px;
+      color: #bfdbfe;
+    }
+    .content {
+      padding: 24px 28px 32px;
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 18px;
+      font-weight: 800;
+      margin: 26px 0 10px;
+      padding-bottom: 5px;
+      border-bottom: 2px solid var(--primary);
+    }
+    h2:first-child { margin-top: 4px; }
+    h3 {
+      color: #1e3a5f;
+      font-size: 15px;
+      font-weight: 700;
+      margin: 16px 0 6px;
+    }
+    p {
+      margin-bottom: 10px;
+      font-size: 14.5px;
+    }
+    ul {
+      padding-left: 20px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    li {
+      font-size: 14.5px;
+    }
+    .callout {
+      background: var(--tip-bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--tip-border);
+      border-radius: 10px;
+      padding: 13px 16px;
+      margin: 14px 0 16px;
+      font-size: 14px;
+    }
+    .callout.warn {
+      background: var(--warn-bg);
+      border-left-color: var(--warn-border);
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 12px 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th {
+      background: var(--primary);
+      color: #ffffff;
+      text-align: left;
+      padding: 10px 12px;
+      font-weight: 700;
+    }
+    td {
+      padding: 9px 12px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    td strong {
+      color: var(--primary);
+    }
+    .doc-footer {
+      padding: 16px 28px;
+      background: var(--soft-bg);
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    @media (max-width: 600px) {
+      .hero, .content { padding: 18px 16px; }
+      .nav-bar { padding: 12px 14px; }
+      .hero h1 { font-size: 21px; }
+    }
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .wrap { box-shadow: none; border: none; max-width: 100%; border-radius: 0; }
+      .nav-bar, .no-print { display: none !important; }
+      .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      th, .callout { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <article class="wrap">
+    <nav class="nav-bar">
+      <div class="nav-left">
+        <a class="btn" href="./index.html">← Назад к загрузке</a>
+        <a class="btn" href="./beschreibung-ru.html">ℹ️ Описание программы</a>
+      </div>
+      <div class="nav-right">
+        <div class="lang-switch" aria-label="Sprache / Язык">
+          <a class="lang-link " href="./anleitung-de.html">DE</a>
+          <a class="lang-link active" href="./anleitung-ru.html">RU</a>
+        </div>
+        <a class="btn btn-primary" href="./ECBH_Audio-Recorder_v4.1_Instrukciya_RU.docx" download>⬇ Word (.docx)</a>
+        <button type="button" class="btn" onclick="window.print()">🖨 Печать / PDF</button>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <h1>Инструкция по работе</h1>
+      <div class="sub">Каждая функция коротко, по делу и простыми словами</div>
+      <div class="meta">ECBH Audio-Recorder v4.1.0 · Windows (64-бит) · ECB Hannover – TT. David Plett</div>
+    </header>
+
+    <main class="content">
+      <h2>1. Верхняя панель (всегда на экране)</h2>
+      <div class="table-wrap"><table>
+      <thead><tr>
+      <th>Кнопка / значок</th>
+      <th>Что делает</th>
+      </tr></thead><tbody>
+      <tr>
+      <td><strong>ECBH Recorder (слева)</strong></td>
+      <td>Возвращает на стартовый экран. Красная точка мигает, пока идёт запись.</td>
+      </tr>
+      <tr>
+      <td><strong>Старт / Запись / Треки / Редактор</strong></td>
+      <td>Четыре главные вкладки программы — идём просто слева направо по ходу служения.</td>
+      </tr>
+      <tr>
+      <td><strong>☀️ a  /  🌤️ b</strong></td>
+      <td>Переключение между утренним (a) и вечерним/дневным (b) собранием для названия папки.</td>
+      </tr>
+      <tr>
+      <td><strong>🚀 Экспорт</strong></td>
+      <td>Создаёт готовые MP3-файлы из всех записанных треков. Включается только после остановки общей записи.</td>
+      </tr>
+      <tr>
+      <td><strong>📂  /  DE·RU  /  ⚙️</strong></td>
+      <td>Открывает папку с готовыми MP3 · переключает язык интерфейса (RU/DE) · открывает настройки.</td>
+      </tr>
+      <tr>
+      <td><strong>⬆️ Update</strong></td>
+      <td>Появляется сама, когда вышла новая версия. Нажимаете — и программа обновляется сама.</td>
+      </tr>
+      </tbody></table></div>
+      <h2>2. Вкладка «Старт» — до начала собрания</h2>
+      <ul>
+      <li><strong>1. Выберите событие и дату: </strong>Нажмите на нужную плитку (Богослужение, Вечеря, Свадьба, Пасха и т. д.). Если нажать на нижний пункт внутри плитки, он сразу встанет наверх и выберется. Справа сверху — дата (обычно сегодняшняя).</li>
+      <li><strong>2. Выберите сцену / основной хор: </strong>Выберите хор, который сегодня поёт (например, Общ. хор или Молодёжный хор). Он будет сам подставляться исполнителем для хоровых песен.</li>
+      <li><strong>✅ Проверка (System-Check): </strong>Нажмите перед собранием. За 2 секунды появятся зелёные галочки: готов ли пульт/микрофон, хватает ли места на диске, загружена ли база названий и MIDI.</li>
+      <li><strong>▶ Старт (большая зелёная кнопка): </strong>Сразу включает общую запись и открывает вкладку «Запись». Если осталась старая неэкспортированная запись, программа сначала спросит: продолжить старую или начать новую.</li>
+      <li><strong>📂 Прошлая запись / 📥 Открыть WAV/MP3: </strong>Открывает старую запись из черновиков или любой сторонний файл WAV/MP3 для нарезки. Совет: любой файл WAV или MP3 можно просто перетащить мышкой прямо в окно программы.</li>
+      <li><strong>🗂️ Папка: </strong>Открывает папку, куда сохраняются готовые MP3.</li>
+      </ul>
+      <h2>3. Вкладка «Запись» — во время богослужения</h2>
+      <h3>Верхняя строка и сигналы тревоги</h3>
+      <ul>
+      <li><strong>ОБЩАЯ ЗАПИСЬ (▶ Старт / ⏹ Стоп + часы): </strong>Показывает, идёт ли запись всего собрания и сколько времени прошло. В конце собрания нажмите здесь «Стоп».</li>
+      <li><strong>Шкала уровня (L / R): </strong>Показывает громкость входящего звука. Зелёный и жёлтый — отлично. Если загорелся красный квадратик сверху (перегрузка) — звук был слишком громким; нажмите на него, чтобы сбросить.</li>
+      <li><strong>Красная полоса тревоги (Тишина / Перегрузка): </strong>Если 15 секунд вообще нет звука (например, замьютили пульт), полоса сразу предупредит. Если звук перегружается — покажет, сколько раз. Кнопка «↺ Сбросить» обнуляет счётчик.</li>
+      </ul>
+      <h3>Правая панель управления (главные кнопки оператора)</h3>
+      <div class="table-wrap"><table>
+      <thead><tr>
+      <th>Кнопка</th>
+      <th>Клавиша</th>
+      <th>Как пользоваться</th>
+      </tr></thead><tbody>
+      <tr>
+      <td><strong>▶ Старт / ⏹ Стоп</strong></td>
+      <td>F8</td>
+      <td>Начинает запись отдельного выступления (песни, проповеди) и останавливает его. После остановки поля ввода сами очищаются для следующего номера.</td>
+      </tr>
+      <tr>
+      <td><strong>⏳ Скоро старт (Автостарт)</strong></td>
+      <td>Правый клик на Старт</td>
+      <td>Нажмите правой кнопкой (или удерживайте «Старт» полсекунды): программа ждёт и сама включает трек точно в момент, когда начнут петь или говорить. Кашель и шум зала не срабатывают.</td>
+      </tr>
+      <tr>
+      <td><strong>✂ Сплит</strong></td>
+      <td>—</td>
+      <td>Сразу закрывает текущий трек и без паузы начинает следующий (удобно, когда выступления идут подряд).</td>
+      </tr>
+      <tr>
+      <td><strong>⏸ Пауза / ▶ Далее</strong></td>
+      <td>F7</td>
+      <td>Ставит на паузу только текущий трек (общая запись продолжается). Всё время паузы потом автоматически вырежется из готового MP3.</td>
+      </tr>
+      <tr>
+      <td><strong>⏪ −2 с</strong></td>
+      <td>F9</td>
+      <td>Опоздали нажать Старт? Одно нажатие возвращает последние 2 секунды назад (работает и до старта, и уже во время трека).</td>
+      </tr>
+      <tr>
+      <td><strong>⏹ Стоп</strong></td>
+      <td>F10</td>
+      <td>Просто останавливает текущий трек, без риска случайно запустить новый.</td>
+      </tr>
+      </tbody></table></div>
+      <h3>5 цветных блоков категорий</h3>
+      <ul>
+      <li><strong>1. Программа (красный): </strong>Открытие, Ведущий, Выступление, Молитва, Заключение.</li>
+      <li><strong>2. Кафедра (синий): </strong>Проповедь, Проповедь (гость), Свидетельство, Благословение. Проповеди нумеруются автоматически (1.Проповедь, 2.Проповедь …).</li>
+      <li><strong>3. Выступления (зелёный): </strong>Групп. пение (GPL), Общ. пение (GL), Песня, Стих, Проза, Сценка, Отчёт, Рассказ, Музыка.</li>
+      <li><strong>4. Тип / Группа (оранжевый — комбинируется!): </strong>Молодёжь, Подростки, Дети, Детский час, Все дети. Эти кнопки можно соединять с любой основной кнопкой (например, «Стих» + «Дети» или «Песня» + «Молодёжь»). Повторный клик снимает выбор.</li>
+      <li><strong>5. Сцена (голубой): </strong>Хор, Молодёжный хор, Подростковый хор, Детский хор, Женский хор, Мужской хор, Оркестр, Духовой оркестр.</li>
+      </ul>
+      <h3>Поля ввода, табло и распознавание названий</h3>
+      <ul>
+      <li><strong>Название / Проповедник / Место Писания / Гости: </strong>Просто вписывайте — текст сразу сохраняется в текущий трек. При наборе сам выпадает список подсказок из базы (выбор стрелками + Enter). Кнопка «🧹 Очистить» быстро очищает все поля.</li>
+      <li><strong>📺 Табло и быстрый поиск (снизу справа): </strong>Показывает номер и название песни с табло. «⬇️ В название» вставляет её в поле названия. Если песен несколько, «⏭ Следующая» берёт следующую из очереди. В поле ниже можно найти любую песню по номеру или слову.</li>
+      <li><strong>🎙️ Распознавание названий (зелёная карточка, по желанию): </strong>Для новой песни или стиха с пустым названием идёт обратный отсчёт, после чего программа без интернета слушает первые секунды и предлагает название. Нажмите «⬇️ В название» или на нужный вариант. «🔍 Сейчас» запускает проверку вручную.</li>
+      </ul>
+      <h2>4. Вкладка «Треки» — быстрая проверка после собрания</h2>
+      <ul>
+      <li><strong>Список слева: </strong>Здесь видны все выступления по порядку. Нажмите маленький значок ▶ прямо в строке, чтобы сразу послушать трек (повторный клик останавливает).</li>
+      <li><strong>Редактирование справа: </strong>Название, проповедника, место Писания, гостей, категорию или тип/группу можно поменять в любой момент — всё сохраняется сразу. Внизу видно готовое имя будущего MP3-файла.</li>
+      <li><strong>Кнопки сверху справа: </strong>«🎙️ Узнать название» распознаёт название задним числом · «🌊 Открыть в редакторе» переносит сразу к нарезке этого трека · «🗑️ Удалить трек» удаляет запись из списка.</li>
+      </ul>
+      <h2>5. Вкладка «Редактор» — точная нарезка и звук</h2>
+      <ul>
+      <li><strong>Прослушивание и масштаб: </strong>Пробел — играть/пауза. Клик в самую верхнюю синюю полоску с секундами сразу включает воспроизведение с этого места. В самой волне зажмите мышку и тяните влево/вправо для прокрутки; колесо мыши меняет масштаб. Снизу — общая карта всей записи для быстрого перехода.</li>
+      <li><strong>Двигаем границы: </strong>Зелёная линия — начало, красная — конец. Хватайте оранжевый кружок и двигайте мышкой. Круглые стрелки ‹ и › по бокам (или клавиши [ и ]) прыгают прямо с границы на границу.</li>
+      <li><strong>✨ Авто-сплит и 🧠 ИИ: </strong>Находит точное начало и конец без кашля и шума. Над границей появляется плашка: ▶ послушать, ✓ принять (после этого можно сразу послушать ▶ или отменить ↩), ✕ отклонить. «✨ Все / Запись» проверяет все треки разом или сама разрезает целую запись без меток.</li>
+      <li><strong>✂ Деление проповеди (если включено): </strong>Автоматически делит длинную проповедь по паузам в речи на части по 5, 10 или 15 минут.</li>
+      <li><strong>➕ Добавить: </strong>Если забыли нажать запись на каком-то выступлении: нажмите кнопку, затем кликните начало в волне, затем конец — новый трек готов.</li>
+      <li><strong>📈 Кривая громкости и ПАУЗА: </strong>Клик ставит точку, перетаскивание меняет громкость. Если опустить две точки в самый низ, появится красная зона ПАУЗА — при экспорте она полностью вырежется. Двойной клик удаляет точку.</li>
+      <li><strong>○ EQ / 🎛 Настр. и 🎚 Живой звук: </strong>Открывает 6-полосный регулятор тембра (убрать гул, сделать голос чётче). «📋 На все» применяет настройку ко всем трекам. «🎚 Живой звук» даёт заранее услышать, как будет звучать готовый MP3.</li>
+      <li><strong>⇄ Сдвиг… и 🔗 Резерв. звук: </strong>«Сдвиг» двигает все метки сразу вперёд или назад. «Резерв. звук» подставляет запасную запись (например, с флешки пульта) под ваши метки и сама вычисляет сдвиг по времени. «↩ Оригинал» всё возвращает назад.</li>
+      <li><strong>⚠ Жёлтые треугольники и отмена: </strong>Если во время записи был краткий сбой драйвера, жёлтая кнопка сразу перенесёт к нему для проверки. Отменить или вернуть действие можно кнопками ↶ / ↷ (или Ctrl+Z / Ctrl+Y).</li>
+      </ul>
+      <h2>6. Экспорт — создание и раздача MP3</h2>
+      <ul>
+      <li><strong>1. Остановите общую запись: </strong>Пока идёт запись, кнопка «🚀 Экспорт» заблокирована для безопасности.</li>
+      <li><strong>2. Запустите экспорт: </strong>Нажмите «🚀 Экспорт» сверху справа. Если такая папка уже есть, можно безопасно создать «Новая папка (2)» или перезаписать старую. Все файлы автоматически выровняются по громкости и получат правильные названия.</li>
+      <li><strong>3. 📋 WhatsApp-Text: </strong>Нажмите в окне экспорта — готовый список всех выступлений с длительностью скопируется в буфер обмена (вставляйте прямо в WhatsApp или Telegram). Плюс он всегда сохраняется в папке как файл Uebersicht.txt.</li>
+      <li><strong>4. 💾 USB-Sticks: </strong>Вставьте одну или несколько флешек, нажмите в окне экспорта «💾 USB-Sticks», отметьте нужные галочками и нажмите «▶ На выбранные». Как только появятся зелёные галочки — флешки можно вынимать.</li>
+      </ul>
+      <h2>7. Настройки (⚙️) — что и где находится</h2>
+      <div class="table-wrap"><table>
+      <thead><tr>
+      <th>Раздел</th>
+      <th>Что там настраивается</th>
+      </tr></thead><tbody>
+      <tr>
+      <td><strong>🎙️ Аудио</strong></td>
+      <td>Выбор пульта/микрофона, пара каналов (напр. 1+2), качество (48 кГц / 24 бит), авто-стоп (по умолч. 240 мин.), сигнал тишины и счётчик перегрузки.</td>
+      </tr>
+      <tr>
+      <td><strong>🎹 MIDI-управление</strong></td>
+      <td>Подключение пульта и привязка кнопок пульта к Старт/Стоп, Паузе, Сплиту или −2 с.</td>
+      </tr>
+      <tr>
+      <td><strong>🏛️ Церковь и экспорт</strong></td>
+      <td>Код церкви, качество MP3, папки сохранения (совет: выбирайте обычную папку на диске, а не OneDrive!), доп. папки (NAS/USB), автоочистка старых экспортированных WAV, сохранение и загрузка профиля церкви.</td>
+      </tr>
+      <tr>
+      <td><strong>📺 Табло и названия</strong></td>
+      <td>Импорт базы названий (CSV/JSON/TXT), подключение табло или текстового файла, настройка локального распознавания (Whisper) и числа ядер процессора.</td>
+      </tr>
+      <tr>
+      <td><strong>🎛️ Звук и реверберация</strong></td>
+      <td>Настройка громкости для Речи, Песен и Инструментала, фильтр гула, мягкий шумоподавитель пауз, смягчение шипящих, реверберация (зал), тишина по краям MP3.</td>
+      </tr>
+      <tr>
+      <td><strong>🧩 Кнопки и плитки</strong></td>
+      <td>Включение/выключение кнопок, создание своих кнопок, настройка плиток событий и хоров на старте.</td>
+      </tr>
+      <tr>
+      <td><strong>🎨 Язык и интерфейс</strong></td>
+      <td>Раздельный выбор языка программы и языка файлов (RU/DE), тёмная/светлая тема, панель слева или справа, настройки авто-сплита, деления проповеди и ИИ.</td>
+      </tr>
+      <tr>
+      <td><strong>📋 Списки и обновления</strong></td>
+      <td>Списки проповедников и песен, проверка обновлений, кнопка «📦 Diagnose-ZIP» и кнопка «✈️ Telegram-Bot testen».</td>
+      </tr>
+      <tr>
+      <td><strong>🎨 Цвета</strong></td>
+      <td>Готовые цветовые схемы (Студия, Спокойная, Единый цвет, Контрастная) или выбор каждого цвета вручную.</td>
+      </tr>
+      </tbody></table></div>
+      <h2>8. Горячие клавиши и памятка на случай сбоя</h2>
+      <div class="table-wrap"><table>
+      <thead><tr>
+      <th>Клавиша</th>
+      <th>Действие</th>
+      </tr></thead><tbody>
+      <tr>
+      <td><strong>F8</strong></td>
+      <td>Начать / остановить выступление (трек)</td>
+      </tr>
+      <tr>
+      <td><strong>F7</strong></td>
+      <td>Пауза / продолжить текущий трек</td>
+      </tr>
+      <tr>
+      <td><strong>F9</strong></td>
+      <td>−2 секунды (если нажали поздно)</td>
+      </tr>
+      <tr>
+      <td><strong>F10</strong></td>
+      <td>Только остановить текущий трек</td>
+      </tr>
+      <tr>
+      <td><strong>Пробел (в редакторе)</strong></td>
+      <td>Играть / Пауза</td>
+      </tr>
+      <tr>
+      <td><strong>[  и  ]  (в редакторе)</strong></td>
+      <td>Перейти к предыдущей / следующей границе</td>
+      </tr>
+      <tr>
+      <td><strong>Ctrl + Z  /  Ctrl + Y</strong></td>
+      <td>Отменить / вернуть правку в редакторе</td>
+      </tr>
+      <tr>
+      <td><strong>ESC</strong></td>
+      <td>Закрыть окно или отменить действие</td>
+      </tr>
+      </tbody></table></div>
+      <div class="callout warn"><strong>Если что-то пошло не так: </strong>• Выключился компьютер? Просто откройте программу снова в течение 10 минут и нажмите «▶ Продолжить запись».<br>• Загорелась красная полоса тишины? Проверьте на пульте, не выключен ли выход звука и подключён ли Dante/USB.<br>• Что-то работает странно без вылета? Зайдите в Настройки → Списки и обновления, нажмите «📦 Diagnose-ZIP» и отправьте архив ответственному за технику (а при настоящем сбое бот в Telegram сообщит сам).</div>
+    </main>
+
+    <footer class="doc-footer">
+      <span>ECBH Audio-Recorder v4.1.0 · ECB Hannover – TT. David Plett</span>
+      <a class="btn no-print" href="./ECBH_Audio-Recorder_v4.1_Instrukciya_RU.docx" download>⬇ Word (.docx)</a>
+    </footer>
+  </article>
+</body>
+</html>

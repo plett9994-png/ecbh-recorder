@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ECBH Audio-Recorder – Programmbeschreibung</title>
+  <style>
+    :root {
+      --bg-top: #eff4f9;
+      --bg-bottom: #e5edf6;
+      --card: #ffffff;
+      --primary: #1b4978;
+      --primary-hover: #14395e;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #dce5ef;
+      --soft-bg: #f4f7fb;
+      --tip-bg: #eff6ff;
+      --tip-border: #2563eb;
+      --warn-bg: #fef3c7;
+      --warn-border: #d97706;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 14px 40px;
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 20px;
+      box-shadow: 0 12px 32px rgba(27, 73, 120, 0.09), 0 2px 6px rgba(15, 23, 42, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      overflow: hidden;
+    }
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 22px;
+      background: var(--soft-bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-left, .nav-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { background: #eaf1f8; border-color: #bfd0e4; }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+    .lang-switch {
+      display: inline-flex;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .lang-link {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .lang-link.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .hero {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 26px 28px;
+    }
+    .hero h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .hero .sub {
+      font-size: 15px;
+      color: #dbeafe;
+      margin-bottom: 10px;
+    }
+    .hero .meta {
+      font-size: 12.5px;
+      color: #bfdbfe;
+    }
+    .content {
+      padding: 24px 28px 32px;
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 18px;
+      font-weight: 800;
+      margin: 26px 0 10px;
+      padding-bottom: 5px;
+      border-bottom: 2px solid var(--primary);
+    }
+    h2:first-child { margin-top: 4px; }
+    h3 {
+      color: #1e3a5f;
+      font-size: 15px;
+      font-weight: 700;
+      margin: 16px 0 6px;
+    }
+    p {
+      margin-bottom: 10px;
+      font-size: 14.5px;
+    }
+    ul {
+      padding-left: 20px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    li {
+      font-size: 14.5px;
+    }
+    .callout {
+      background: var(--tip-bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--tip-border);
+      border-radius: 10px;
+      padding: 13px 16px;
+      margin: 14px 0 16px;
+      font-size: 14px;
+    }
+    .callout.warn {
+      background: var(--warn-bg);
+      border-left-color: var(--warn-border);
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 12px 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th {
+      background: var(--primary);
+      color: #ffffff;
+      text-align: left;
+      padding: 10px 12px;
+      font-weight: 700;
+    }
+    td {
+      padding: 9px 12px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    td strong {
+      color: var(--primary);
+    }
+    .doc-footer {
+      padding: 16px 28px;
+      background: var(--soft-bg);
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    @media (max-width: 600px) {
+      .hero, .content { padding: 18px 16px; }
+      .nav-bar { padding: 12px 14px; }
+      .hero h1 { font-size: 21px; }
+    }
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .wrap { box-shadow: none; border: none; max-width: 100%; border-radius: 0; }
+      .nav-bar, .no-print { display: none !important; }
+      .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      th, .callout { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <article class="wrap">
+    <nav class="nav-bar">
+      <div class="nav-left">
+        <a class="btn" href="./index.html">← Zurück zum Download</a>
+        <a class="btn" href="./anleitung-de.html">📖 Zur Bedienungsanleitung</a>
+      </div>
+      <div class="nav-right">
+        <div class="lang-switch" aria-label="Sprache / Язык">
+          <a class="lang-link active" href="./beschreibung-de.html">DE</a>
+          <a class="lang-link " href="./beschreibung-ru.html">RU</a>
+        </div>
+        <a class="btn btn-primary" href="./ECBH_Audio-Recorder_v4.1_Beschreibung_DE.docx" download>⬇ Word (.docx)</a>
+        <button type="button" class="btn" onclick="window.print()">🖨 Drucken / PDF</button>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <h1>ECBH Audio-Recorder</h1>
+      <div class="sub">Was das Programm kann und was es für die Gemeinde macht – einfach erklärt</div>
+      <div class="meta">Version 4.1.0 · Windows (64-Bit) · Herausgeber: ECB Hannover – TT. David Plett</div>
+    </header>
+
+    <main class="content">
+      <h2>1. Kurz gesagt: Wofür ist das Programm da?</h2>
+      <p>Der ECBH Audio-Recorder ist ein einfaches Aufnahme- und Schneideprogramm für Gottesdienste, Bibelstunden, Hochzeiten, Feiertage und andere Veranstaltungen in der Gemeinde. Man braucht dafür keine komplizierten Profi-Programme und kein langes Nacharbeiten am Abend.</p>
+      <p>Die Idee ist ganz einfach: Man drückt am Anfang einmal auf Start, und das Programm nimmt den ganzen Gottesdienst sicher in einem Stück auf. Während der Versammlung klickt man bei jedem Lied, Gedicht oder jeder Predigt einfach auf die passenden Knöpfe. Am Ende drückt man auf „Export“ – und das Programm macht aus der Aufnahme automatisch fertige, ordentlich benannte und angenehm gleich laute MP3-Dateien, die man sofort im Auto, am Handy oder per USB-Stick weitergeben kann.</p>
+      <div class="callout"><strong>Läuft ohne Internet: </strong>Das Programm funktioniert komplett offline. Internet wird nur gebraucht, wenn man automatische Updates nutzen, eine Online-Liedtafel verbinden oder bei einem Absturz eine kurze Meldung per Telegram bekommen möchte.</div>
+      <h2>2. Was das Programm während der Aufnahme leistet</h2>
+      <ul>
+      <li><strong>Einfacher Start in 3 Klicks: </strong>Anlass aussuchen (z. B. Gottesdienst, Abendmahl, Hochzeit, Ostern, Weihnachten), Hauptchor wählen, großen grünen Start-Knopf drücken – die Aufnahme läuft sofort los.</li>
+      <li><strong>Sicher gegen vergessenes Stoppen: </strong>Falls nach dem Gottesdienst jemand vergisst, die Aufnahme auszuschalten, stoppt das Programm nach einer festen Zeit (Standard: 4 Stunden) oder bevor die Datei zu groß wird ganz von allein und speichert alles sauber ab.</li>
+      <li><strong>Stille-Alarm &amp; Übersteuerungs-Alarm: </strong>Kommt während der Aufnahme plötzlich 15 Sekunden lang kein Ton an (z. B. Mischpult stummgeschaltet oder Kabel lose), zeigt das Programm sofort eine rote Warnleiste. Genauso zählt es mit, wenn es zu laut wird und kratzt.</li>
+      <li><strong>Rettung bei Stromausfall oder Absturz: </strong>Geht der Computer mitten im Gottesdienst aus, fragt das Programm beim Neustart (innerhalb von 10 Minuten), ob man einfach an genau derselben Stelle weiter aufnehmen möchte – kein Beitrag geht verloren.</li>
+      <li><strong>Merkt sich kleine Ton-Aussetzer: </strong>Wenn das Mischpult oder der PC mal kurz stockt, setzt das Programm automatisch ein gelbes Warndreieck an genau dieser Stelle, damit man später kurz reinhören kann.</li>
+      <li><strong>„Startet bald“ (Autostart): </strong>Wenn man weiß, dass gleich jemand ans Mikrofon tritt, reicht ein Rechtsklick auf Start. Das Programm wartet ruhig ab, ignoriert Husten oder Stühlerücken und startet die Aufnahme erst genau dann, wenn wirklich gesprochen oder gesungen wird.</li>
+      <li><strong>Zu spät gedrückt? (−2 Sekunden): </strong>Mit einem Klick auf „−2 s“ (Taste F9) holt das Programm die letzten zwei Sekunden einfach wieder zurück.</li>
+      <li><strong>Pausen sauber überspringen: </strong>Mit dem Pause-Knopf (F7) kann man Umbaupausen oder Dinge, die nicht mit auf die Aufnahme sollen, einfach ausblenden – beim Fertigstellen der MP3s werden diese Stellen automatisch herausgeschnitten.</li>
+      <li><strong>Steuerung vom Mischpult &amp; per Tastatur: </strong>Die wichtigsten Knöpfe (Start/Stopp, Pause, Split, −2 s) lassen sich über F7–F10 bedienen oder direkt auf Tasten am Mischpult (MIDI) anlernen.</li>
+      </ul>
+      <h2>3. Schlaue Helfer für Titel, Lieder und Sprecher</h2>
+      <ul>
+      <li><strong>Schnelle Vorschlags-Suche: </strong>Sobald man beim Lied, Sprecher oder bei der Bibelstelle die ersten Buchstaben eintippt, schlägt das Programm sofort passende Namen und Lieder aus der eigenen Datenbank vor – selbst wenn man sich mal vertippt.</li>
+      <li><strong>Anbindung an die Chor-Anzeigetafel: </strong>Liednummern von der Anzeigetafel (oder aus einer Textdatei) landen direkt im Programm und können mit einem Klick als Titel übernommen werden – auch als Warteschlange für mehrere Lieder nacheinander.</li>
+      <li><strong>Automatische Lied- und Gedicht-Erkennung (ohne Internet): </strong>Auf Wunsch hört das Programm die ersten Sekunden eines Liedes oder Gedichts ab und schlägt direkt den passenden Titel vor. Bei Predigten bleibt diese Funktion bewusst aus.</li>
+      </ul>
+      <h2>4. Nachbearbeiten &amp; Schneiden leicht gemacht</h2>
+      <ul>
+      <li><strong>Übersichtliche Beitrags-Liste (Tracks): </strong>Jeder Beitrag lässt sich mit einem Klick direkt abhören, umbenennen oder einer anderen Gruppe zuordnen.</li>
+      <li><strong>Einfacher Tonspur-Editor: </strong>Man sieht die Tonspur als Bild, kann Anfang und Ende einfach mit der Maus verschieben, weiches Ein- und Ausblenden setzen und einzelne Stellen per Lautstärkekurve lauter oder leiser machen.</li>
+      <li><strong>Automatischer Schnitt (Auto-Split): </strong>Das Programm erkennt selbst, wo Gesang oder Sprache wirklich anfängt und aufhört (ohne Husten und Stühlerücken), und macht klare Schnittvorschläge zum Anhören und Abnicken. Auch komplette Aufnahmen ohne gesetzte Marken lassen sich damit nachträglich in einzelne Beiträge aufteilen.</li>
+      <li><strong>Predigt-Split für CDs: </strong>Lange Predigten können auf Knopfdruck automatisch an natürlichen Sprechpausen in 5-, 10- oder 15-Minuten-Stücke geteilt werden.</li>
+      <li><strong>Klangregler (6-Band-EQ) &amp; Live-Vorhören: </strong>Klingt ein Mikrofon mal dumpf oder scharf, lässt sich der Klang pro Beitrag direkt beim Anhören korrigieren und als Vorlage speichern.</li>
+      <li><strong>Fremde Aufnahmen &amp; Ersatz-Ton (Backup): </strong>Fertige WAV- oder MP3-Dateien kann man einfach ins Fenster ziehen und schneiden. Gibt es eine Ersatz-Aufnahme vom Mischpult-Stick, schiebt das Programm alle gesetzten Marken automatisch passend darauf.</li>
+      </ul>
+      <h2>5. Fertige MP3s erstellen &amp; direkt verteilen</h2>
+      <ul>
+      <li><strong>Alles angenehm gleich laut: </strong>Beim Export werden Sprache, Chöre und Instrumente automatisch auf eine saubere, angenehme Lautstärke gebracht – kein ständiges Lauter- und Leiserdrehen mehr im Auto. Auf Wunsch entfernt das Programm tiefes Rumpeln, glättet scharfe S-Laute und gibt Liedern einen dezenten Raumhall.</li>
+      <li><strong>Ordentliche Dateinamen &amp; Schutz vor Überschreiben: </strong>Alle Dateien bekommen automatisch fortlaufende Nummern, Titel, Sprecher, Bibelstelle und Gemeinde-Kürzel. Gibt es den Zielordner schon, fragt das Programm nach und legt auf Wunsch sicher einen neuen Ordner „(2)“ an.</li>
+      <li><strong>WhatsApp-Übersicht auf Knopfdruck: </strong>Beim Export entsteht automatisch eine Textdatei (Uebersicht.txt). Mit einem Klick kopiert man eine fertige Liste aller Beiträge samt Länge zum Verschicken in WhatsApp oder Telegram.</li>
+      <li><strong>Multi-USB-Stick-Verteiler &amp; mehrere Speicherziele: </strong>Fertige MP3s lassen sich direkt auf mehrere eingesteckte USB-Sticks auf einmal kopieren – oder automatisch auf ein zweites Laufwerk (z. B. Netzwerkspeicher/NAS) mit Filter nach Anlass oder Beitrag.</li>
+      <li><strong>Automatisches Aufräumen alter Roh-Dateien: </strong>Auf Wunsch löscht das Programm alte, sehr große Roh-Aufnahmen nach z. B. 30 Tagen selbstständig – aber streng nur dann, wenn die fertigen MP3s bereits erfolgreich erstellt wurden.</li>
+      </ul>
+      <h2>6. Zweisprachig, anpassbar &amp; sicher im Alltag</h2>
+      <div class="table-wrap"><table>
+      <thead><tr>
+      <th>Funktion</th>
+      <th>Was man davon hat</th>
+      </tr></thead><tbody>
+      <tr>
+      <td><strong>Deutsch &amp; Russisch getrennt</strong></td>
+      <td>Die Knöpfe im Programm können z. B. auf Russisch stehen, während die fertigen MP3-Dateien trotzdem sauber auf Deutsch gespeichert werden (oder umgekehrt).</td>
+      </tr>
+      <tr>
+      <td><strong>Frei anpassbar je Gemeinde</strong></td>
+      <td>Gemeinde-Kürzel, Programmname, Knöpfe, Anlässe, Chöre und Farben (dunkel/hell) sind frei wählbar und als 1-Datei-Profil auf jeden Ersatz-PC übertragbar.</td>
+      </tr>
+      <tr>
+      <td><strong>1-Klick System-Check</strong></td>
+      <td>Prüft vor dem Gottesdienst in 2 Sekunden, ob Mischpult/Mikrofon, Festplatte, Datenbank und MIDI startklar sind.</td>
+      </tr>
+      <tr>
+      <td><strong>Automatische Updates</strong></td>
+      <td>Meldet neue Versionen beim Start und installiert sie still im Hintergrund – alle Einstellungen, Listen und Aufnahmen bleiben erhalten.</td>
+      </tr>
+      <tr>
+      <td><strong>Telegram-Fehlerbericht &amp; Diagnose</strong></td>
+      <td>Stürzt das Programm mal ab, schickt es (wenn eingerichtet) automatisch eine kurze Meldung ans Handy des Technikers. Ohne Internet erstellt ein Klick ein Diagnose-Paket.</td>
+      </tr>
+      </tbody></table></div>
+    </main>
+
+    <footer class="doc-footer">
+      <span>ECBH Audio-Recorder v4.1.0 · ECB Hannover – TT. David Plett</span>
+      <a class="btn no-print" href="./ECBH_Audio-Recorder_v4.1_Beschreibung_DE.docx" download>⬇ Word (.docx)</a>
+    </footer>
+  </article>
+</body>
+</html>

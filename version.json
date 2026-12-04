@@ -1,30 +1,22 @@
 {
-  "version": "4.1.0",
-  "release_date": "2026-12-03",
+  "version": "4.3.0",
+  "release_date": "2026-12-04",
   "runtime": ".NET 11",
   "size_mb": "",
-  "download_url": "https://github.com/plett9994-png/ecbh-recorder/releases/download/v4.1.0/ECBHRecorder_CSharp_v4.1.0_Setup.exe",
+  "download_url": "https://github.com/plett9994-png/ecbh-recorder/releases/download/v4.3.0/ECBHRecorder_CSharp_v4.3.0_Setup.exe",
   "gdrive_file_id": "",
   "notes_de": [
-    "Stille- & Übersteuerungs-Alarm während der Aufnahme",
-    "Sicherheits-Stopp (4 Std. / 3,9 GB) & automatischer Whisper-Start",
-    "WhatsApp-Übersicht, Multi-USB-Verteiler & Telegram-Diagnose"
+    "Neu: Einfache Einstellungen + separates Expertenmodus-Fenster (Doppelfenster)",
+    "Neu: „Nachricht an Entwickler senden“ direkt per Telegram (inkl. Telefonnummer & Log)",
+    "Automatischer Neustart nach stillem Hintergrund-Update & 90 s Zeitlimit für Whisper"
   ],
   "notes_ru": [
-    "Сигнал тишины и перегрузки во время записи",
-    "Авто-стоп (4 ч / 3,9 ГБ) и исправленный автозапуск Whisper",
-    "Сводка для WhatsApp, копирование на USB и диагностика Telegram"
+    "Новое: Простые настройки + отдельное окно «Режим эксперта»",
+    "Новое: «Написать разработчику» прямо через Telegram (с телефоном и журналом)",
+    "Автоматический перезапуск после обновления и лимит 90 с для Whisper"
   ],
   "other_versions": {
-    "v3": {
-      "version": "",
-      "download_url": "",
-      "size_mb": ""
-    },
-    "py": {
-      "version": "",
-      "download_url": "",
-      "size_mb": ""
-    }
+    "v3": { "version": "", "download_url": "", "size_mb": "" },
+    "py": { "version": "", "download_url": "", "size_mb": "" }
   }
 }

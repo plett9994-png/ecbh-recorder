@@ -1,19 +1,23 @@
 {
-  "version": "4.3.3",
-  "release_date": "2026-12-04",
+  "version": "4.3.6",
+  "release_date": "2026-12-05",
   "runtime": ".NET 11",
   "size_mb": "",
-  "download_url": "https://github.com/plett9994-png/ecbh-recorder/releases/download/v4.3.3/ECBHRecorder_CSharp_v4.3.3_Setup.exe",
+  "download_url": "https://github.com/plett9994-png/ecbh-recorder/releases/download/v4.3.6/ECBHRecorder_CSharp_v4.3.6_Setup.exe",
   "gdrive_file_id": "",
   "notes_de": [
-    "Neu: Einstellungen & Expertenmodus direkt vollflächig im Hauptbereich (obere & rechte Leiste bleiben immer sichtbar)",
-    "Neu: 1.102 Chorlieder (C1–C4, CH, Mch) automatisch in Liederbuch & Titeldatenbank integriert",
-    "Fix: Erststart-Assistent & maximierter Start auf neuen PCs, Buch+Nummer-Suche (C2 228) & stabiles Speichern"
+    "Neu: 1.274 neue Lieder aus 7 Liederbüchern (Jugendlieder, Kinderlieder, Der Herr ruft alle Kinder, Straßenmission + 3 russische Bücher) automatisch eingebunden",
+    "Neu: Titelerkennung als 5-Sekunden-Rolling-Scan ab Sek. 8 mit Stimm-Hochpass gegen Klavier-Vorspiel",
+    "Neu: Frei einstellbare Ablauf-Rotation pro Eventtyp (Gottesdienst, Abendmahl, Jugend-GD) inkl. flexiblem Beiträge-Block",
+    "Fix: MIDI-Anlernen mit sofortiger Rückmeldung, Doppelauslöse-Schutz und sicherem Testmodus im Menü",
+    "Fix: Dante 64-Kanal-ASIO (inkl. Kanal 47 + 48) + 6 Studio-Hall-IRs fest im Setup enthalten"
   ],
   "notes_ru": [
-    "Новое: Настройки и режим эксперта открываются на всю область окна (верхняя и правая панели всегда видны)",
-    "Новое: 1102 хоровые песни (C1–C4, CH, Mch) автоматически добавлены в базу песен и названий",
-    "Исправлено: мастер первого запуска, поиск по сборнику и номеру (C2 228) и надёжное сохранение"
+    "Новое: Автоматически добавлены 1 274 песни из 7 сборников (молодёжные, детские, Тебе пою, Держись Христа и др.)",
+    "Новое: Распознавание названий в режиме скользящего сканирования каждые 5 с (старт с 8 с, фильтр голоса от фортепиано)",
+    "Новое: Настраиваемый авто-порядок (ротация) для каждого события с гибким блоком выступлений",
+    "Исправлено: Обучение MIDI-кнопок без зависаний и безопасный тестовый режим в меню",
+    "Исправлено: Dante ASIO на 64 канала (вкл. 47 + 48) и 6 студийных Hall-IR в комплекте"
   ],
   "other_versions": {
     "v3": { "version": "", "download_url": "", "size_mb": "" },

@@ -1,23 +1,27 @@
 {
-  "version": "4.3.6",
-  "release_date": "2026-12-05",
+  "version": "4.3.7",
+  "release_date": "2026-12-06",
   "runtime": ".NET 11",
   "size_mb": "",
-  "download_url": "https://github.com/plett9994-png/ecbh-recorder/releases/download/v4.3.6/ECBHRecorder_CSharp_v4.3.6_Setup.exe",
+  "download_url": "https://github.com/plett9994-png/ecbh-recorder/releases/download/v4.3.7/ECBHRecorder_CSharp_v4.3.7_Setup.exe",
   "gdrive_file_id": "",
   "notes_de": [
-    "Neu: 1.274 neue Lieder aus 7 Liederbüchern (Jugendlieder, Kinderlieder, Der Herr ruft alle Kinder, Straßenmission + 3 russische Bücher) automatisch eingebunden",
-    "Neu: Titelerkennung als 5-Sekunden-Rolling-Scan ab Sek. 8 mit Stimm-Hochpass gegen Klavier-Vorspiel",
-    "Neu: Frei einstellbare Ablauf-Rotation pro Eventtyp (Gottesdienst, Abendmahl, Jugend-GD) inkl. flexiblem Beiträge-Block",
-    "Fix: MIDI-Anlernen mit sofortiger Rückmeldung, Doppelauslöse-Schutz und sicherem Testmodus im Menü",
-    "Fix: Dante 64-Kanal-ASIO (inkl. Kanal 47 + 48) + 6 Studio-Hall-IRs fest im Setup enthalten"
+    "Neu: Auto-Split mit Rückwärts-Phrasen-Verkettung (Wort 1 bleibt komplett erhalten, ~0,42 s Vorlauf) und Störgeräusch-Filter am Ende (ignoriert Mikrofon-Weglegen)",
+    "Neu: Automatische Hintergrund-Schnittvorschläge direkt auf der Wellenform mit 1-Klick-Übernahme",
+    "Neu: Komplettes 3x3-Sprachsystem (Deutsch, Russisch & Englisch frei kombinierbar für Bedienung und MP3-Archiv)",
+    "Enthält außerdem: 1.274 neue Lieder aus 7 Liederbüchern, 5-s-Rolling-Titelerkennung, Ablauf-Rotation, MIDI-Fix, Dante 64-Kanal & 6 Studio-Hall-IRs"
   ],
   "notes_ru": [
-    "Новое: Автоматически добавлены 1 274 песни из 7 сборников (молодёжные, детские, Тебе пою, Держись Христа и др.)",
-    "Новое: Распознавание названий в режиме скользящего сканирования каждые 5 с (старт с 8 с, фильтр голоса от фортепиано)",
-    "Новое: Настраиваемый авто-порядок (ротация) для каждого события с гибким блоком выступлений",
-    "Исправлено: Обучение MIDI-кнопок без зависаний и безопасный тестовый режим в меню",
-    "Исправлено: Dante ASIO на 64 канала (вкл. 47 + 48) и 6 студийных Hall-IR в комплекте"
+    "Новое: Улучшенный авто-сплит (захватывает 1-е слово с запасом ~0,42 с и отсекает шум микрофона в конце)",
+    "Новое: Фоновые предложения границ прямо на волновой форме с применением в 1 клик",
+    "Новое: Полная система языков 3x3 (немецкий, русский и английский в любых комбинациях для интерфейса и архива)",
+    "Также включено: 1 274 песни из 7 сборников, распознавание с шагом 5 с, авто-порядок, фикс MIDI, Dante 64 канала и 6 Hall-IR"
+  ],
+  "notes_en": [
+    "New: Precision Auto-Split with backward phrase chaining (preserves the first word with ~0.42 s pre-roll) and end-of-track mic-handling noise rejection",
+    "New: Automatic background cut suggestions directly on the waveform with 1-click apply",
+    "New: Full 3x3 language system (German, Russian & English freely combinable for UI and MP3 archive/export)",
+    "Also includes: 1,274 songs from 7 songbooks, 5 s rolling title scan, program rotation, MIDI fix, 64-ch Dante ASIO & 6 studio reverb IRs"
   ],
   "other_versions": {
     "v3": { "version": "", "download_url": "", "size_mb": "" },

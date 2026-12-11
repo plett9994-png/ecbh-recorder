@@ -1,30 +1,35 @@
 {
-  "version": "4.3.7",
-  "release_date": "2026-12-06",
+  "version": "4.3.8",
+  "release_date": "2026-12-11",
   "runtime": ".NET 11",
   "size_mb": "",
-  "download_url": "https://github.com/plett9994-png/ecbh-recorder/releases/download/v4.3.7/ECBHRecorder_CSharp_v4.3.7_Setup.exe",
+  "download_url": "https://github.com/plett9994-png/ecbh-recorder/releases/download/v4.3.8/ECBHRecorder_CSharp_v4.3.8_Setup.exe",
   "gdrive_file_id": "",
   "notes_de": [
-    "Neu: Auto-Split mit Rückwärts-Phrasen-Verkettung (Wort 1 bleibt komplett erhalten, ~0,42 s Vorlauf) und Störgeräusch-Filter am Ende (ignoriert Mikrofon-Weglegen)",
-    "Neu: Automatische Hintergrund-Schnittvorschläge direkt auf der Wellenform mit 1-Klick-Übernahme",
-    "Neu: Komplettes 3x3-Sprachsystem (Deutsch, Russisch & Englisch frei kombinierbar für Bedienung und MP3-Archiv)",
-    "Enthält außerdem: 1.274 neue Lieder aus 7 Liederbüchern, 5-s-Rolling-Titelerkennung, Ablauf-Rotation, MIDI-Fix, Dante 64-Kanal & 6 Studio-Hall-IRs"
+    "Neu: Dante ASIO-Monitoring (tx 3/4) & Wiedergabe-Bus (tx 1/2) automatisch ab Programmstart (im Expertenmodus unter Audio aktivierbar)",
+    "Neu: Entkoppelter 16-Sek.-RAM-Ringpuffer für noch stabilere Aufnahmen ohne Aussetzer",
+    "Fix: Titel-Erkennung (Whisper) leert alte Treffer sofort nach Übernahme/Track-Wechsel und filtert Einzelwort-Fehltreffer",
+    "Neu: Gottesdienst-Programm-Manager in den Einstellungen (manuell sowie Import aus PDF, Word und CSV)",
+    "Neu: Option „Ohne Bühne“ auf dem Startbildschirm (z. B. für Gebets- oder Bibelstunde)",
+    "Neu: Anpassbare Textdatei-Struktur beim MP3-Export und eigene Ordnerstruktur für Rohdaten",
+    "Update: Liederdatenbank auf alle 24 Liederbücher (8.601 eindeutige Titel) erweitert"
   ],
   "notes_ru": [
-    "Новое: Улучшенный авто-сплит (захватывает 1-е слово с запасом ~0,42 с и отсекает шум микрофона в конце)",
-    "Новое: Фоновые предложения границ прямо на волновой форме с применением в 1 клик",
-    "Новое: Полная система языков 3x3 (немецкий, русский и английский в любых комбинациях для интерфейса и архива)",
-    "Также включено: 1 274 песни из 7 сборников, распознавание с шагом 5 с, авто-порядок, фикс MIDI, Dante 64 канала и 6 Hall-IR"
+    "Новое: Dante ASIO-мониторинг (tx 3/4) и воспроизведение (tx 1/2) автоматически при запуске (включается в режиме эксперта → Аудио)",
+    "Новое: Кольцевой RAM-буфер на 16 сек. для максимально стабильной записи без сбоев",
+    "Исправлено: Распознавание названий (Whisper) сразу очищается после вставки/смены трека и фильтрует ложные одиночные слова",
+    "Новое: Менеджер программы богослужения в настройках (вручную и импорт из PDF, Word и CSV)",
+    "Новое: Выбор «Без сцены» на стартовом экране (для молитвенных и библейских часов)",
+    "Новое: Настраиваемый текстовый файл экспорта и собственный шаблон папок для исходников",
+    "Обновление: База песен расширена до всех 24 сборников (8 601 уникальное название)"
   ],
   "notes_en": [
-    "New: Precision Auto-Split with backward phrase chaining (preserves the first word with ~0.42 s pre-roll) and end-of-track mic-handling noise rejection",
-    "New: Automatic background cut suggestions directly on the waveform with 1-click apply",
-    "New: Full 3x3 language system (German, Russian & English freely combinable for UI and MP3 archive/export)",
-    "Also includes: 1,274 songs from 7 songbooks, 5 s rolling title scan, program rotation, MIDI fix, 64-ch Dante ASIO & 6 studio reverb IRs"
-  ],
-  "other_versions": {
-    "v3": { "version": "", "download_url": "", "size_mb": "" },
-    "py": { "version": "", "download_url": "", "size_mb": "" }
-  }
+    "New: Automatic Dante ASIO monitoring (tx 3/4) and playback bus (tx 1/2) on startup (Expert Mode → Audio)",
+    "New: Decoupled 16-second RAM ring buffer for dropout-free recording stability",
+    "Fix: Whisper title recognition clears immediately after applying/switching tracks and filters single-word hallucinations",
+    "New: Service program manager in Settings (manual editor plus PDF, Word and CSV import)",
+    "New: Optional 'Without Stage' selection on the Start screen",
+    "New: Customizable export summary text file and independent raw recording folder pattern",
+    "Update: Expanded song database covering all 24 songbooks (8,601 unique titles)"
+  ]
 }

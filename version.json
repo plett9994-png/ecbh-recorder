@@ -1,35 +1,29 @@
 {
-  "version": "4.4",
+  "version": "4.5",
   "release_date": "2026-12-12",
   "runtime": ".NET 11",
   "size_mb": "",
-  "download_url": "https://github.com/plett9994-png/ecbh-recorder/releases/download/v4.4/ECBHRecorder_CSharp_v4.4_Setup.exe",
+  "download_url": "https://github.com/plett9994-png/ecbh-recorder/releases/download/v4.5/ECBHRecorder_CSharp_v4.5_Setup.exe",
   "gdrive_file_id": "",
   "notes_de": [
-    "Fix: Auto-Hall beim Export komplett repariert (IR-Faltung mit L2-Energie-Norm & Standard-Raumhall greifen jetzt sauber mit Auskling-Polster)",
-    "Neu: Vorinstallierte Hall-IR Hall_480_ECBH.wav (abgestimmt auf 24 ms Predelay & ~4,3 s Kirchenhall, ideal bei 14–16 % für Lieder)",
-    "Fix: True-Peak-Limiter schützt jetzt immer vor Übersteuerung (auch bei Lautheits-Modus „Aus“) und 0-Werte in den Klang-Reglern werden korrekt gespeichert",
-    "Neu: Track-Liste zeigt jetzt direkt die Gesamtdauer jedes Tracks ohne doppelte Nummerierung",
-    "Neu: Metadaten-Update (Lesung, Segnung, Thema inkl. Gastprediger, Orchesterchor, Orchester mit Gesang sowie GPL und Grp.Lied)",
-    "Neu: Offizielle Archiv-Textdatei (.txt-Vorlagenliste + Zusatz-Feld auf der Startseite) inkl. vollständiger Track-Übersicht",
-    "Enthält alle Neuerungen aus v4.3.8: Dante ASIO-Monitoring, 16-Sek.-RAM-Ringpuffer, Whisper-Fix, Programm-Manager & alle 24 Liederbücher (8.601 Titel)"
+    "Neu: Einzel- & Auswahl-Export – Tracks per Checkbox gezielt auswählen oder direkt über „Diesen Track exportieren“ einzeln neu ausgeben",
+    "Neu: Option „Nur gewählte Tracks im bestehenden Ordner ersetzen“ überschreibt nur die geänderten MP3s inkl. automatischer .txt-Aktualisierung",
+    "Neu: Kürzerer Kirchenhall Hall_480_ECBH_2.0s.wav (2,0 s Nachhallzeit, 24 ms Predelay, optimal bei 12–14 % für Lieder)",
+    "Neu: Alle Dropdowns im Programm-Manager, in der Ablauf-Rotation und bei den 34 Archiv-Textdatei-Vorlagen sauber von A–Z sortiert",
+    "Enthält alle Verbesserungen aus v4.4: reparierter Auto-Hall (L2-Norm), dauerhafter True-Peak-Limiter, Track-Dauer, neue Metadaten & Archiv-.txt"
   ],
   "notes_ru": [
-    "Исправлено: Авто-реверберация при экспорте полностью починена (IR-свёртка с нормой L2 и стандартный зал работают с мягким затуханием)",
-    "Новое: Готовый импульс Hall_480_ECBH.wav (24 мс predelay, ~4,3 с зал, оптимально 14–16 % для пения)",
-    "Исправлено: True-Peak-лимитер теперь всегда защищает от клиппинга (даже при выключенном LUFS), а нулевые значения в настройках звука сохраняются корректно",
-    "Новое: В списке треков теперь отображается длительность каждого трека без двойной нумерации",
-    "Новое: Обновлённые метаданные (Lesung, Segnung, Thema, Orchesterchor, Orchester mit Gesang, а также GPL и Grp.Lied)",
-    "Новое: Архивный текстовый файл (.txt по шаблону + дополнительное поле на стартовом экране) со списком треков",
-    "Включает все обновления v4.3.8: Dante ASIO-мониторинг, RAM-буфер 16 сек., исправление Whisper, менеджер программы и все 24 сборника песен (8 601 название)"
+    "Новое: Выборочный экспорт и экспорт одного трека (галочки при экспорте и кнопка «Экспортировать этот трек» в карточке трека)",
+    "Новое: Режим «Заменить только выбранные треки в текущей папке» обновляет нужные MP3 и текстовый файл, не трогая остальные",
+    "Новое: Более короткий зал Hall_480_ECBH_2.0s.wav (2,0 с, 24 мс predelay, оптимально 12–14 % для пения)",
+    "Новое: Алфавитная сортировка (A–Z) списков в менеджере программы, ротации и шаблонах архивного .txt-файла",
+    "Включает все улучшения v4.4: исправленный авто-холл (норма L2), постоянный True-Peak-лимитер, длительность треков и обновлённые метаданные"
   ],
   "notes_en": [
-    "Fix: Export Auto-Reverb fully fixed (IR convolution with L2 energy normalization and built-in room reverb now apply cleanly with smooth decay tail)",
-    "New: Bundled Hall_480_ECBH.wav impulse response (24 ms predelay, ~4.3 s church hall, recommended 14–16% for songs)",
-    "Fix: True-Peak limiter now always protects against clipping (even with loudness mode off), and zero values in sound settings save properly",
-    "New: Track list now shows total track duration directly without duplicate numbering",
-    "New: Metadata update (Lesung, Segnung, Thema with guest speaker, Orchesterchor, Orchester mit Gesang, plus both GPL and Grp.Lied)",
-    "New: Official archive .txt export naming (preset list + optional suffix on Start screen) with full track overview",
-    "Includes all v4.3.8 improvements: Dante ASIO monitoring, 16s RAM ring buffer, Whisper fix, program manager, and all 24 songbooks (8,601 titles)"
+    "New: Single-track and selective MP3 export via track checkboxes or the one-click 'Export this track' button",
+    "New: 'Replace only selected tracks in existing folder' mode updates changed MP3s and the archive .txt without deleting other tracks",
+    "New: Shorter Hall_480_ECBH_2.0s.wav impulse response (2.0 s decay, 24 ms predelay, ideal at 12–14% for songs)",
+    "New: Alphabetical A–Z sorting for all Program Manager, rotation, and 34 archive .txt preset dropdowns",
+    "Includes all v4.4 improvements: fixed Auto-Reverb (L2 norm), always-on True-Peak limiter, track durations, new metadata, and archive .txt"
   ]
 }

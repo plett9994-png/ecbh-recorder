@@ -1,29 +1,20 @@
 {
-  "version": "4.5",
-  "release_date": "2026-12-12",
-  "runtime": ".NET 11",
-  "size_mb": "",
-  "download_url": "https://github.com/plett9994-png/ecbh-recorder/releases/download/v4.5/ECBHRecorder_CSharp_v4.5_Setup.exe",
+  "version": "4.6.1",
+  "download_url": "https://github.com/plett9994-png/ecbh-recorder/releases/download/v4.6.1/ECBHRecorder_CSharp_v4.6.1_Setup.exe",
   "gdrive_file_id": "",
   "notes_de": [
-    "Neu: Einzel- & Auswahl-Export – Tracks per Checkbox gezielt auswählen oder direkt über „Diesen Track exportieren“ einzeln neu ausgeben",
-    "Neu: Option „Nur gewählte Tracks im bestehenden Ordner ersetzen“ überschreibt nur die geänderten MP3s inkl. automatischer .txt-Aktualisierung",
-    "Neu: Kürzerer Kirchenhall Hall_480_ECBH_2.0s.wav (2,0 s Nachhallzeit, 24 ms Predelay, optimal bei 12–14 % für Lieder)",
-    "Neu: Alle Dropdowns im Programm-Manager, in der Ablauf-Rotation und bei den 34 Archiv-Textdatei-Vorlagen sauber von A–Z sortiert",
-    "Enthält alle Verbesserungen aus v4.4: reparierter Auto-Hall (L2-Norm), dauerhafter True-Peak-Limiter, Track-Dauer, neue Metadaten & Archiv-.txt"
+    "Direkte Anbindung an die ECBH-Anzeigetafel (app.ecbh.de mit X-Anzeige-Token)",
+    "Lokale Lied-Erkennung aktualisiert auf Whisper Large-v3-Turbo (Q8_0) + neueste whisper-cli",
+    "Editor Sprach-KI (Silero VAD) auf v6.3 aktualisiert für präzisere Pausen- und Schnittpunkte"
   ],
   "notes_ru": [
-    "Новое: Выборочный экспорт и экспорт одного трека (галочки при экспорте и кнопка «Экспортировать этот трек» в карточке трека)",
-    "Новое: Режим «Заменить только выбранные треки в текущей папке» обновляет нужные MP3 и текстовый файл, не трогая остальные",
-    "Новое: Более короткий зал Hall_480_ECBH_2.0s.wav (2,0 с, 24 мс predelay, оптимально 12–14 % для пения)",
-    "Новое: Алфавитная сортировка (A–Z) списков в менеджере программы, ротации и шаблонах архивного .txt-файла",
-    "Включает все улучшения v4.4: исправленный авто-холл (норма L2), постоянный True-Peak-лимитер, длительность треков и обновлённые метаданные"
+    "Прямое подключение к табло объявлений ECBH (app.ecbh.de через X-Anzeige-Token)",
+    "Локальное распознавание песен обновлено до Whisper Large-v3-Turbo (Q8_0) + новая whisper-cli",
+    "ИИ редактора (Silero VAD) обновлён до v6.3 для более точного определения пауз и границ"
   ],
   "notes_en": [
-    "New: Single-track and selective MP3 export via track checkboxes or the one-click 'Export this track' button",
-    "New: 'Replace only selected tracks in existing folder' mode updates changed MP3s and the archive .txt without deleting other tracks",
-    "New: Shorter Hall_480_ECBH_2.0s.wav impulse response (2.0 s decay, 24 ms predelay, ideal at 12–14% for songs)",
-    "New: Alphabetical A–Z sorting for all Program Manager, rotation, and 34 archive .txt preset dropdowns",
-    "Includes all v4.4 improvements: fixed Auto-Reverb (L2 norm), always-on True-Peak limiter, track durations, new metadata, and archive .txt"
+    "Direct ECBH song display API support (app.ecbh.de via X-Anzeige-Token)",
+    "Local song title recognition upgraded to Whisper Large-v3-Turbo (Q8_0) + latest whisper-cli",
+    "Editor speech AI (Silero VAD) updated to v6.3 for tighter pause and boundary detection"
   ]
 }

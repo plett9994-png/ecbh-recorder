@@ -3,18 +3,27 @@
   "download_url": "https://github.com/plett9994-png/ecbh-recorder/releases/download/v4.6.1/ECBHRecorder_CSharp_v4.6.1_Setup.exe",
   "gdrive_file_id": "",
   "notes_de": [
-    "Direkte Anbindung an die ECBH-Anzeigetafel (app.ecbh.de mit X-Anzeige-Token)",
-    "Lokale Lied-Erkennung aktualisiert auf Whisper Large-v3-Turbo (Q8_0) + neueste whisper-cli",
-    "Editor Sprach-KI (Silero VAD) auf v6.3 aktualisiert für präzisere Pausen- und Schnittpunkte"
+    "Live-Audioaufnahme (ASIO / WASAPI) mit sofortiger Track-Trennung (Split)",
+    "Integrierter Audio-Editor mit lokaler KI für präzise Start-, Ende- und Pausenerkennung (100 % offline)",
+    "Lokale Offline-Titel- und Spracherkennung (Whisper Large-v3-Turbo Q8_0)",
+    "Automatische Titelübernahme über allgemeine JSON-API, Textdatei oder lokale Titeldatenbank",
+    "Integrierte Klangbearbeitung (EQ, Hall, Normalisierung mit True-Peak-Limiter) sowie MP3-/WAV-Export mit ID3-Tags",
+    "MIDI-Fernsteuerung und mehrsprachige Oberfläche (Deutsch, Russisch, Englisch)"
   ],
   "notes_ru": [
-    "Прямое подключение к табло объявлений ECBH (app.ecbh.de через X-Anzeige-Token)",
-    "Локальное распознавание песен обновлено до Whisper Large-v3-Turbo (Q8_0) + новая whisper-cli",
-    "ИИ редактора (Silero VAD) обновлён до v6.3 для более точного определения пауз и границ"
+    "Запись живого звука (ASIO / WASAPI) с мгновенным разделением треков (Split)",
+    "Встроенный аудиоредактор с локальным ИИ для точного определения начала, конца и пауз (100 % офлайн)",
+    "Локальное офлайн-распознавание названий и речи (Whisper Large-v3-Turbo Q8_0)",
+    "Автоматическое получение названий через стандартный JSON-API, текстовый файл или локальную базу",
+    "Встроенная обработка звука (эквалайзер, реверберация, нормализация с True-Peak-лимитером) и экспорт в MP3/WAV с ID3-тегами",
+    "Управление по MIDI и многоязычный интерфейс (немецкий, русский, английский)"
   ],
   "notes_en": [
-    "Direct ECBH song display API support (app.ecbh.de via X-Anzeige-Token)",
-    "Local song title recognition upgraded to Whisper Large-v3-Turbo (Q8_0) + latest whisper-cli",
-    "Editor speech AI (Silero VAD) updated to v6.3 for tighter pause and boundary detection"
+    "Live audio recording (ASIO / WASAPI) with instant track splitting",
+    "Built-in audio editor with offline AI-assisted start, end, and pause detection",
+    "Local offline title and speech recognition (Whisper Large-v3-Turbo Q8_0)",
+    "Automatic title import via generic JSON API, text file, or local title database",
+    "Built-in audio processing (EQ, reverb, loudness normalization with true-peak limiter) and MP3/WAV export with ID3 tags",
+    "MIDI remote control and multilingual interface (German, Russian, English)"
   ]
 }
